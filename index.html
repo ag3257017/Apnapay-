@@ -90,14 +90,16 @@ nav span{display:block;font-size:22px;margin-bottom:4px}
   <p class="note">Demo QR only. Isse real payment nahi milega.</p>
  </div>
 </section>
-
 <section class="page" id="scan">
- <h1>Scan QR</h1>
- <div class="card">
-  <div style="font-size:75px;text-align:center">⌗</div>
-  <p class="note">QR scanning abhi demo feature hai. Real payment scan supported nahi hai.</p>
- </div>
+  <h1>Scan QR</h1>
+  <div class="card">
+    <video id="qrVideo" style="width:100%;border-radius:15px" playsinline></video>
+    <p id="qrResult" class="note">QR स्कैन करने के लिए कैमरा चालू करें।</p>
+    <button class="primary" onclick="startQR()">Start Scanner</button>
+    <button class="secondary" onclick="stopQR()">Stop Camera</button>
+  </div>
 </section>
+
 
 <section class="page" id="bank">
  <h1>Bank Account</h1>
@@ -251,6 +253,61 @@ updatePhoto();
 $('hello').textContent='Namaste 👋 '+(profile.name||'');
 changeLanguage();
 renderHistory();
+let qrStream = null;
+let qrActive = false;
+
+async function startQR() {
+  const video = document.getElementById('qrVideo');
+  const result = document.getElementById('qrResult');
+
+  if (!('BarcodeDetector' in window)) {
+    result.textContent = 'Your browser does not support QR scanning.';
+    return;
+  }
+
+  try {
+    const detector = new BarcodeDetector({formats:['qr_code']});
+
+    qrStream = await navigator.mediaDevices.getUserMedia({
+      video: {facingMode:'environment'}
+    });
+
+    video.srcObject = qrStream;
+    await video.play();
+    qrActive = true;
+    result.textContent = 'QR scan ho raha hai...';
+
+    async function scan() {
+      if (!qrActive) return;
+
+      try {
+        const codes = await detector.detect(video);
+        if (codes.length) {
+          result.textContent = 'QR Data: ' + codes[0].rawValue;
+          stopQR();
+          return;
+        }
+      } catch(e) {}
+
+      if (qrActive) setTimeout(scan, 300);
+    }
+
+    scan();
+
+  } catch(error) {
+    result.textContent = 'Camera permission dein.';
+  }
+}
+
+function stopQR() {
+  qrActive = false;
+  if (qrStream) {
+    qrStream.getTracks().forEach(track => track.stop());
+    qrStream = null;
+  }
+  const video = document.getElementById('qrVideo');
+  if (video) video.srcObject = null;
+}
 </script>
 </body>
 </html>
