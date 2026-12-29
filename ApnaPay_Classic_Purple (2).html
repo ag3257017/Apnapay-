@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#39236f"><title>ApnaPay</title>
+<style>
+:root{--p:#39236f;--p2:#6041a5;--accent:#ffb454;--soft:#f0ebfa;--bg:#f7f6fa;--ink:#241d32;--muted:#777184;--line:#eae6f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Arial,sans-serif}
+header{height:66px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 17px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:850;color:var(--p);letter-spacing:-.5px}
+.logo{width:39px;height:39px;border-radius:14px;background:linear-gradient(145deg,#7554bd,#39236f);color:#fff;display:grid;place-items:center;font-weight:900;font-size:21px;box-shadow:0 5px 13px #39236f30}
+.avatar{width:39px;height:39px;border:0;border-radius:50%;background:var(--soft);color:var(--p);font-weight:850}
+main{max-width:550px;margin:auto;padding:17px 15px 98px}
+.hello{font-size:13px;color:var(--muted)}h1{font-size:23px;letter-spacing:-.6px;margin:3px 0 15px}
+.wallet{background:linear-gradient(125deg,#39236f,#6847a7);color:white;padding:19px;border-radius:22px;position:relative;overflow:hidden;box-shadow:0 10px 23px #39236f25}
+.wallet:after{content:"A";position:absolute;right:18px;top:-35px;font-size:150px;font-weight:950;color:#ffffff10}
+.wtop{display:flex;justify-content:space-between;align-items:center;color:#e8defb;font-size:13px}.demo{font-size:10px;letter-spacing:1px;background:#ffffff20;padding:5px 9px;border-radius:20px}
+.amount{font-size:32px;font-weight:850;margin:11px 0 2px;letter-spacing:-1px}.hint{font-size:11px;color:#ded3f4}
+.section{font-size:16px;font-weight:850;margin:22px 2px 11px}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:#fff;border:1px solid var(--line);border-radius:19px;padding:14px 5px}
+.action{border:0;background:none;display:flex;align-items:center;flex-direction:column;gap:7px;font-size:10px;font-weight:750;color:var(--ink);padding:2px 0}
+.ico{width:47px;height:47px;border-radius:16px;background:var(--soft);color:var(--p2);display:grid;place-items:center;font-size:22px}
+.shortcut{display:flex;gap:13px;overflow:auto;background:#fff;border:1px solid var(--line);padding:13px;border-radius:17px}
+.contact{min-width:54px;text-align:center;font-size:10px;color:var(--muted);font-weight:650}
+.contact i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px;background:#fff1df;color:#a45b11;font-style:normal;font-weight:850}
+.promo{margin-top:14px;padding:15px;border-radius:17px;background:#fff1df;color:#78451a;display:flex;justify-content:space-between;align-items:center}
+.promo small{display:block;color:#966b42;font-size:11px;margin-top:4px}.promo strong{font-size:27px;color:#d27a23}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px}
+.tx{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}
+.txicon{width:39px;height:39px;border-radius:50%;background:var(--soft);color:var(--p);display:grid;place-items:center}
+.txmain{flex:1}.txmain b{font-size:13px;display:block}.txmain small{font-size:10px;color:var(--muted)}.txamt{font-size:13px;font-weight:850}
+.empty{text-align:center;color:var(--muted);font-size:12px;padding:16px 4px}
+.page{display:none}.page.active{display:block}
+label{display:block;font-size:13px;font-weight:750;margin:11px 0 5px}
+input,select{width:100%;padding:13px;border:1px solid #dcd5e8;border-radius:11px;font-size:16px;background:#fff}
+.primary{width:100%;margin-top:14px;border:0;border-radius:12px;background:var(--p);color:#fff;padding:14px;font-size:15px;font-weight:800}
+.secondary{border:0;border-radius:10px;background:var(--soft);color:var(--p);padding:9px 12px;font-weight:750}
+.note{font-size:12px;color:var(--muted);line-height:1.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav button{border:0;background:none;color:#898395;min-width:62px;font-size:10px;font-weight:700}nav span{display:block;font-size:21px;margin-bottom:2px}nav button.active{color:var(--p)}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">A</div>ApnaPay</div><button class="avatar" data-page="profile">A</button></header>
+<main>
+<section class="page active" id="home">
+<div class="hello">Namaste 👋</div><h1>Aapka ApnaPay</h1>
+<div class="wallet"><div class="wtop"><span>Demo wallet balance</span><span class="demo">DEMO</span></div><div class="amount" id="balance">₹10,000.00</div><div class="hint">Sample balance only • Real money nahi</div></div>
+<div class="section">Pay & Transfer</div>
+<div class="actions">
+<button class="action" data-page="send"><span class="ico">➤</span>Send Money</button>
+<button class="action" data-page="receive"><span class="ico">▦</span>Receive</button>
+<button class="action" data-page="scan"><span class="ico">⌗</span>Scan QR</button>
+<button class="action" data-page="bank"><span class="ico">▤</span>Bank</button>
+</div>
+<div class="section">Recharge & Bills</div>
+<div class="actions">
+<button class="action" data-page="mobile"><span class="ico">▣</span>Mobile</button>
+<button class="action" data-page="electricity"><span class="ico">ϟ</span>Electricity</button>
+<button class="action" data-page="rent"><span class="ico">⌂</span>Rent</button>
+<button class="action" data-page="more"><span class="ico">•••</span>More</button>
+</div>
+<div class="section">Quick contacts</div>
+<div class="shortcut"><div class="contact"><i>+</i>Add new</div><div class="contact"><i>RK</i>Rahul</div><div class="contact"><i>AS</i>Amit</div><div class="contact"><i>PS</i>Priya</div><div class="contact"><i>MK</i>Manoj</div></div>
+<div class="promo"><div><b>ApnaPay — Apna payment app</b><small>Explore the demo experience</small></div><strong>✦</strong></div>
+<div class="section">Recent activity <button class="secondary" style="float:right;margin-top:-4px" data-page="history">See all</button></div>
+<div class="panel" id="recent"></div>
+</section>
+<section class="page" id="send"><h2>Send Money</h2><div class="panel"><p class="note">Yeh demo entry hai. Koi asli paisa transfer nahi hoga.</p><label>Receiver ka naam</label><input id="receiver" placeholder="Naam likhein"><label>UPI ID (demo)</label><input id="upi" placeholder="amit@upi"><label>Amount (₹)</label><input id="amt" type="number" min="1" step=".01" placeholder="500"><button class="primary" id="sendBtn">Continue</button></div></section>
+<section class="page" id="receive"><h2>Receive Money</h2><div class="panel" style="text-align:center;padding:26px"><div style="font-size:72px;color:var(--p)">▦</div><b>ApnaPay Demo QR</b><p class="note">Sample screen only; payment QR nahi hai.</p></div></section>
+<section class="page" id="scan"><h2>Scan QR</h2><div class="panel" style="text-align:center"><div style="font-size:58px;color:var(--p)">⌗</div><b>QR scanner demo</b><p class="note">Camera scanning abhi available nahi hai.</p></div></section>
+<section class="page" id="bank"><h2>Bank Account</h2><div class="panel"><b>Abhi koi bank linked nahi hai</b><p class="note">Real bank connection ke liye approved bank/UPI integration zaroori hai.</p></div></section>
+<section class="page" id="mobile"><h2>Mobile Recharge</h2><div class="panel"><label>Mobile number</label><input inputmode="numeric" placeholder="10 digit mobile number"><label>Operator</label><select><option>Select operator</option><option>Jio</option><option>Airtel</option><option>Vi</option><option>BSNL</option></select><p class="note">Recharge service abhi demo screen hai.</p><button class="primary" onclick="alert('Recharge abhi demo mein available nahi hai.')">View plans</button></div></section>
+<section class="page" id="electricity"><h2>Electricity Bill</h2><div class="panel"><p class="note">Bill payment abhi demo screen hai. Approved service integration ke baad hi payment possible hoga.</p></div></section>
+<section class="page" id="rent"><h2>Rent Payment</h2><div class="panel"><p class="note">Rent payment abhi demo screen hai.</p></div></section>
+<section class="page" id="more"><h2>More Services</h2><div class="panel"><p class="note">Other services future updates mein add hongi.</p></div></section>
+<section class="page" id="history"><h2>Transaction History</h2><div class="panel" id="historyList"></div></section>
+<section class="page" id="profile"><h2>Profile & Settings</h2><div class="panel"><b>ApnaPay Demo User</b><label>Language</label><select id="language"><option>हिन्दी</option><option>English</option><option>বাংলা</option><option>ଓଡ଼ିଆ</option><option>தமிழ்</option><option>తెలుగు</option></select><p class="note">Language selection abhi preview hai; complete translations baad mein add hongi.</p><button class="secondary" id="clearBtn">Demo history clear karein</button></div></section>
+</main>
+<nav><button class="active" data-page="home"><span>⌂</span>Home</button><button data-page="send"><span>➤</span>Pay</button><button data-page="history"><span>◷</span>History</button><button data-page="profile"><span>♙</span>Profile</button></nav>
+<script>
+(()=>{const $=id=>document.getElementById(id);let tx=[];try{tx=JSON.parse(localStorage.getItem('apnapay_demo_tx')||'[]');if(!Array.isArray(tx))tx=[]}catch(e){tx=[]}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+function render(){try{localStorage.setItem('apnapay_demo_tx',JSON.stringify(tx))}catch(e){}const rows=tx.map(t=>`<div class="tx"><div class="txicon">➤</div><div class="txmain"><b>${esc(t.name)}</b><small>Demo • ${new Date(t.date).toLocaleDateString()}</small></div><div class="txamt">₹${Number(t.amount).toFixed(2)}</div></div>`).join('');$('recent').innerHTML=rows||'<div class="empty">Abhi koi demo transaction nahi hai.</div>';$('historyList').innerHTML=rows||'<div class="empty">Abhi koi demo transaction nahi hai.</div>'}
+$('sendBtn').onclick=()=>{const name=$('receiver').value.trim(),upi=$('upi').value.trim(),amount=Number($('amt').value);if(!name||! /^[^@\s]+@[^@\s]+$/.test(upi)||!Number.isFinite(amount)||amount<=0){alert('Naam, demo UPI ID (jaise amit@upi) aur sahi amount bhariye.');return}if(!confirm('₹'+amount.toFixed(2)+' ki demo entry save karein? Koi asli paisa transfer nahi hoga.'))return;tx.unshift({name,amount,date:new Date().toISOString()});render();$('receiver').value='';$('upi').value='';$('amt').value='';go('history');alert('Demo transaction save ho gaya.')};
+$('clearBtn').onclick=()=>{if(confirm('Demo history delete karein?')){tx=[];render()}};render()})();
+</script></body></html>
