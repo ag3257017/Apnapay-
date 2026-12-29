@@ -1,28 +1,26 @@
-
 {
+  "id": "./",
   "name": "ApnaPay",
   "short_name": "ApnaPay",
-  "description": "ApnaPay - Apna Payment App",
+  "description": "ApnaPay mobile demo application",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#39236f",
-  "lang": "hi",
+  "background_color": "#0b1024",
+  "theme_color": "#10152f",
   "icons": [
     {
-      "src": "./apnapay-192-3.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./apnapay-512-1.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
-
-    
-  
