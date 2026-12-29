@@ -2,115 +2,52 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#071b2e">
-<title>ApnaPay V23 — Smart Payments Demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081b32">
+<title>ApnaPay V24 Premium Demo</title>
 <style>
-:root{--bg:#071b2e;--panel:#102b43;--panel2:#163650;--cyan:#35d6c2;--blue:#4da3ff;--text:#f4fbff;--muted:#a9bfd0;--line:#ffffff18;--gold:#ffd36a;--danger:#ff7c89}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#061522,#0a2740 55%,#071b2e);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
-button,input,select{font:inherit}button{cursor:pointer;border:0}
-.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:88px}
-.top{padding:18px 18px 12px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:.2px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#062238;font-size:23px;font-weight:900;box-shadow:0 8px 24px #35d6c244}
-.top-actions{display:flex;gap:8px}.iconbtn{width:39px;height:39px;border-radius:13px;background:#ffffff12;color:white;font-size:18px}
-main{padding:8px 16px}.greeting{color:var(--muted);font-size:13px}.welcome{font-size:22px;font-weight:750;margin:3px 0 15px}
-.balance{background:linear-gradient(125deg,#087f83,#155b9c 72%,#273c83);border:1px solid #ffffff24;border-radius:24px;padding:20px;position:relative;overflow:hidden;box-shadow:0 16px 35px #0003}
-.balance:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff25;border-radius:50%;right:-65px;top:-85px;box-shadow:0 0 0 25px #ffffff09,0 0 0 50px #ffffff07}
-.balance-label{font-size:13px;color:#d7f9f7}.amount{font-size:34px;font-weight:800;margin:7px 0 14px;letter-spacing:.3px}.balance-foot{display:flex;justify-content:space-between;font-size:12px;color:#e2ffff}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px;font-size:16px;font-weight:750}.section-title small{font-size:12px;color:var(--cyan);font-weight:600}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.action{background:#ffffff0d;border:1px solid var(--line);border-radius:18px;padding:13px 5px 11px;text-align:center;color:white;min-width:0}.action .ico{width:43px;height:43px;border-radius:15px;margin:0 auto 8px;display:grid;place-items:center;font-size:21px;background:linear-gradient(145deg,#1a7890,#2658a0)}.action:nth-child(2) .ico{background:linear-gradient(145deg,#277d67,#1e927d)}.action:nth-child(3) .ico{background:linear-gradient(145deg,#7352a6,#435fba)}.action:nth-child(4) .ico{background:linear-gradient(145deg,#a66a2b,#b34d69)}.action span{font-size:11px;font-weight:650}
-.card{background:linear-gradient(145deg,#112e47,#0d263c);border:1px solid var(--line);border-radius:20px;padding:15px;margin-top:12px}
-.promo{display:flex;align-items:center;gap:13px;background:linear-gradient(110deg,#173f55,#253b69);border:1px solid #ffffff20;border-radius:19px;padding:15px}.promo-icon{font-size:28px}.promo strong{display:block;font-size:14px}.promo p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.tx{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.txicon{width:39px;height:39px;border-radius:14px;background:#ffffff12;display:grid;place-items:center;font-size:18px}.txinfo{flex:1;min-width:0}.txinfo b{display:block;font-size:13px}.txinfo small{color:var(--muted);font-size:11px}.credit{color:var(--cyan);font-weight:750;font-size:13px}.debit{font-weight:750;font-size:13px}
-.page{display:none}.page.active{display:block}.subhead{display:flex;align-items:center;gap:10px;margin:7px 0 17px}.back{background:#ffffff14;color:white;border-radius:12px;padding:9px 13px}.subhead h2{font-size:20px;margin:0}
-.field{width:100%;padding:13px 14px;border-radius:13px;border:1px solid #ffffff24;background:#071d30;color:white;outline:none;margin:7px 0 12px}.field::placeholder{color:#829bad}.label{font-size:12px;color:var(--muted)}
-.primary{width:100%;border-radius:14px;padding:14px;background:linear-gradient(100deg,var(--cyan),#4ca9ff);color:#052139;font-weight:800;margin-top:8px}.secondary{border:1px solid #ffffff30;background:#ffffff0d;color:white;border-radius:13px;padding:11px 14px}
-.note{font-size:11px;line-height:1.5;color:var(--muted);margin-top:13px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#ffffff0d;border:1px solid var(--line);border-radius:17px;padding:15px}.tile b{display:block;font-size:13px;margin:7px 0 3px}.tile small{color:var(--muted);font-size:11px}
-.qrbox{border:1px dashed #ffffff55;border-radius:18px;padding:22px;text-align:center;margin:12px 0;background:#ffffff08}.qrfake{width:172px;height:172px;margin:10px auto;background:white;border-radius:9px;padding:12px;display:grid;grid-template-columns:repeat(9,1fr);gap:3px}.qrfake i{background:#071b2e;border-radius:1px}.qrfake i:nth-child(3n),.qrfake i:nth-child(7n){background:white}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#081a2bed;backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
-.nav{background:transparent;color:#8faabd;font-size:10px;display:grid;gap:4px;justify-items:center}.nav b{font-size:19px;font-weight:500}.nav.active{color:var(--cyan)}
-.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#e8ffff;color:#08243a;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;box-shadow:0 8px 30px #0005;display:none;z-index:10;max-width:90%;text-align:center}
-@media(min-width:520px){body{padding:18px 0}.app{border:1px solid #ffffff18;border-radius:28px;overflow:hidden;background:#071b2e;box-shadow:0 20px 70px #0007}.bottom{bottom:18px;border-radius:0 0 28px 28px}}
+:root{--bg:#081b32;--panel:#102b49;--panel2:#173958;--cyan:#42e3cc;--blue:#65a9ff;--muted:#a9bfd2;--line:#ffffff20}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5fbff;font-family:system-ui,Arial,sans-serif}.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:88px;background:linear-gradient(160deg,#081b32,#0a2943)}
+header{display:flex;justify-content:space-between;align-items:center;padding:17px}.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:850}.logo{height:42px;width:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#08243a;font-size:24px}.tag{font-size:9px;letter-spacing:1.4px;color:var(--muted)}button,input,select{font:inherit}button{cursor:pointer}.iconbtn{background:#ffffff13;color:white;border:1px solid var(--line);border-radius:13px;padding:10px;font-size:18px}main{padding:0 16px}.page{display:none}.page.active{display:block}.hello{font-size:13px;color:var(--muted)}h1{font-size:23px;margin:4px 0 15px}.balance{padding:21px;border-radius:23px;background:linear-gradient(125deg,#087e83,#1760a0 70%,#414a9b);border:1px solid #ffffff28;box-shadow:0 14px 35px #0003}.balance small{color:#dcfffb}.amount{font-size:34px;font-weight:850;margin:8px 0}.balance-foot{display:flex;justify-content:space-between;font-size:11px;color:#e2ffff}.heading{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 12px;font-weight:750}.link{background:none;color:var(--cyan);font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.action{background:#ffffff0d;border:1px solid var(--line);border-radius:17px;color:white;padding:12px 3px}.action i{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;margin:0 auto 7px;background:linear-gradient(145deg,#176e8c,#4256a0);font-style:normal;font-size:21px}.action span{font-size:11px;font-weight:650}.panel{background:linear-gradient(145deg,#112f4c,#0e2841);border:1px solid var(--line);border-radius:19px;padding:15px;margin:11px 0}.promo{display:flex;align-items:center;gap:12px;background:#173c59;border-radius:18px;padding:15px}.promo b{font-size:14px}.muted{color:var(--muted);font-size:12px}.tx{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.txico{width:39px;height:39px;border-radius:13px;background:#ffffff12;display:grid;place-items:center}.txinfo{flex:1}.txinfo b{font-size:13px;display:block}.txinfo small{font-size:11px;color:var(--muted)}.debit{font-size:13px;font-weight:750}.credit{font-size:13px;color:var(--cyan);font-weight:750}.subhead{display:flex;align-items:center;gap:10px;margin:10px 0 16px}.back{border:1px solid var(--line);background:#ffffff12;color:white;border-radius:11px;padding:9px 13px}.subhead h2{font-size:20px;margin:0}.field{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff28;background:#071d32;color:white;margin:7px 0 13px;outline:none}.label{font-size:12px;color:var(--muted)}.primary{width:100%;padding:14px;border:0;border-radius:13px;background:linear-gradient(100deg,var(--cyan),var(--blue));color:#06243b;font-weight:800;margin-top:8px}.secondary{width:100%;padding:12px;border:1px solid #ffffff35;border-radius:13px;background:#ffffff0d;color:white;margin-top:9px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{padding:15px;background:#ffffff0d;border:1px solid var(--line);border-radius:16px}.tile b{display:block;font-size:13px;margin:7px 0 3px}.tile small{font-size:11px;color:var(--muted)}.qrbox{text-align:center;border:1px dashed #ffffff55;border-radius:17px;padding:18px;margin:12px 0}.qrart{width:174px;height:174px;background:white;border-radius:8px;margin:13px auto;padding:12px;display:grid;grid-template-columns:repeat(9,1fr);gap:3px}.qrart i{background:#071b32}.qrart i:nth-child(4n),.qrart i:nth-child(7n){background:white}.note{font-size:11px;line-height:1.5;color:var(--muted)}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#07182eee;backdrop-filter:blur(15px);border-top:1px solid var(--line);padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:4}.nav{background:none;color:#9bb2c5;font-size:10px;display:grid;justify-items:center;gap:3px}.nav strong{font-size:19px;font-weight:500}.nav.active{color:var(--cyan)}.toast{display:none;position:fixed;z-index:9;bottom:90px;left:50%;transform:translateX(-50%);background:#eaffff;color:#09243a;padding:12px 16px;border-radius:12px;font-size:13px;font-weight:700;max-width:90%;text-align:center}.faq{border-bottom:1px solid var(--line);padding:13px 0;font-size:13px}.faq button{background:none;color:white;text-align:left;width:100%;font-weight:650}.faq p{display:none;color:var(--muted);font-size:12px;line-height:1.5}.faq.open p{display:block}
+@media(min-width:520px){body{padding:16px 0}.app{border:1px solid var(--line);border-radius:25px;overflow:hidden;box-shadow:0 20px 65px #0007}.bottom{bottom:16px;border-radius:0 0 25px 25px}}
 </style>
 </head>
-<body>
-<div class="app">
-<header class="top"><div class="brand"><div class="logo">A</div><div>ApnaPay <small style="display:block;font-size:9px;color:var(--muted);font-weight:600;letter-spacing:1.5px">SMART • SIMPLE • SECURE</small></div></div><div class="top-actions"><button class="iconbtn" onclick="toast('Notifications are demo-only')">♧</button><button class="iconbtn" onclick="go('profile')">☻</button></div></header>
+<body><div class="app">
+<header><div class="brand"><div class="logo">A</div><div>ApnaPay<div class="tag">SMART • SIMPLE • SECURE</div></div></div><button class="iconbtn" onclick="go('profile')">👤</button></header>
 <main>
 <section id="home" class="page active">
-<div class="greeting" id="greeting">Good day 👋</div><div class="welcome">Your money, your control.</div>
-<div class="balance"><div class="balance-label">Demo wallet balance</div><div class="amount">₹ 24,580.00</div><div class="balance-foot"><span>••••  ••••  ••••  2580</span><span>DEMO ACCOUNT</span></div></div>
-<div class="section-title">Quick actions <small>All services →</small></div>
-<div class="actions">
-<button class="action" onclick="go('send')"><div class="ico">➤</div><span>Send</span></button>
-<button class="action" onclick="go('receive')"><div class="ico">↓</div><span>Receive</span></button>
-<button class="action" onclick="go('scan')"><div class="ico">▦</div><span>Scan QR</span></button>
-<button class="action" onclick="go('history')"><div class="ico">↗</div><span>History</span></button>
+<div class="hello" id="greeting">Welcome back 👋</div><h1>Your money, your control.</h1>
+<div class="balance"><small>DEMO WALLET BALANCE</small><div class="amount">₹ 24,580.00</div><div class="balance-foot"><span>•••• •••• •••• 2580</span><span>DEMO ACCOUNT</span></div></div>
+<div class="heading">Quick actions <button class="link" onclick="go('services')">All services →</button></div>
+<div class="grid">
+<button class="action" onclick="go('send')"><i>➤</i><span>Send</span></button><button class="action" onclick="go('receive')"><i>↓</i><span>Receive</span></button><button class="action" onclick="go('scan')"><i>▦</i><span>Scan QR</span></button><button class="action" onclick="go('history')"><i>↗</i><span>History</span></button>
 </div>
-<div class="section-title">ApnaPay benefits <small onclick="go('services')">Explore</small></div>
-<div class="promo"><div class="promo-icon">✨</div><div><strong>Rewards that feel rewarding</strong><p>Explore offers, rewards and smart money tools.</p></div></div>
-<div class="section-title">Recent activity <small onclick="go('history')">View all</small></div>
-<div class="card" id="recent">
-<div class="tx"><div class="txicon">☕</div><div class="txinfo"><b>Blue Tokai Coffee</b><small>Today · 11:42 AM · Demo</small></div><span class="debit">−₹240</span></div>
-<div class="tx"><div class="txicon">↙</div><div class="txinfo"><b>Received from Rahul</b><small>Yesterday · 6:18 PM · Demo</small></div><span class="credit">+₹1,500</span></div>
-<div class="tx"><div class="txicon">🛒</div><div class="txinfo"><b>Daily needs store</b><small>Yesterday · 1:05 PM · Demo</small></div><span class="debit">−₹680</span></div>
-</div><p class="note">Demo only: balances, contacts and transactions are sample data. No money is moved and no bank account is connected.</p>
+<div class="heading">ApnaPay smart benefits</div><div class="promo"><span style="font-size:29px">✨</span><div><b>Rewards made simple</b><div class="muted">Explore sample offers and rewards.</div></div></div>
+<div class="heading">Recent activity <button class="link" onclick="go('history')">View all →</button></div>
+<div class="panel" id="recent">
+<div class="tx"><div class="txico">☕</div><div class="txinfo"><b>Coffee Shop</b><small>Today · 11:42 AM · Demo</small></div><span class="debit">−₹240</span></div>
+<div class="tx"><div class="txico">↙</div><div class="txinfo"><b>Received from Rahul</b><small>Yesterday · Demo</small></div><span class="credit">+₹1,500</span></div>
+<div class="tx"><div class="txico">🛒</div><div class="txinfo"><b>Daily Needs Store</b><small>Yesterday · Demo</small></div><span class="debit">−₹680</span></div>
+</div><p class="note">Demo only. Balances and transactions are sample data. No money is moved.</p>
 </section>
-<section id="send" class="page">
-<div class="subhead"><button class="back" onclick="go('home')">←</button><h2>Send money</h2></div>
-<div class="card"><div class="label">Recipient name</div><input class="field" id="recipient" placeholder="Enter recipient name"><div class="label">UPI ID (demo)</div><input class="field" id="upi" placeholder="name@bank"><div class="label">Amount (₹)</div><input class="field" id="sendAmount" type="number" min="1" placeholder="0.00"><button class="primary" onclick="sendDemo()">Preview demo payment</button><p class="note">This is a visual demo only. It does not initiate a UPI payment or contact a bank.</p></div>
-</section>
-<section id="receive" class="page">
-<div class="subhead"><button class="back" onclick="go('home')">←</button><h2>Receive money</h2></div>
-<div class="card"><div class="qrbox"><b>Your ApnaPay QR</b><div class="qrfake" aria-label="Decorative demo QR code" id="qr"></div><div style="font-weight:750">apnapay.demo@sample</div><p class="note">Sample QR artwork — not payable and not linked to a UPI ID.</p></div><button class="primary" onclick="toast('Demo QR cannot receive real payments')">Share demo QR</button></div>
-</section>
-<section id="scan" class="page">
-<div class="subhead"><button class="back" onclick="go('home')">←</button><h2>Smart QR scanner</h2></div>
-<div class="card"><div class="qrbox"><div style="font-size:54px">▦</div><b>Scan & Pay</b><p class="note">Camera scanning is not enabled in this demo.</p></div><button class="primary" onclick="toast('Camera scanner is a demo placeholder')">Open camera</button><button class="secondary" style="width:100%;margin-top:10px" onclick="toast('Gallery QR reading is not available in this demo')">Upload QR from gallery</button></div>
-</section>
-<section id="history" class="page">
-<div class="subhead"><button class="back" onclick="go('home')">←</button><h2>Payment history</h2></div><input class="field" placeholder="Search transactions" oninput="filterTx(this.value)">
-<div class="card" id="alltx">
-<div class="tx"><div class="txicon">☕</div><div class="txinfo"><b>Blue Tokai Coffee</b><small>Today · 11:42 AM · Demo</small></div><span class="debit">−₹240</span></div>
-<div class="tx"><div class="txicon">↙</div><div class="txinfo"><b>Received from Rahul</b><small>Yesterday · 6:18 PM · Demo</small></div><span class="credit">+₹1,500</span></div>
-<div class="tx"><div class="txicon">🛒</div><div class="txinfo"><b>Daily needs store</b><small>Yesterday · 1:05 PM · Demo</small></div><span class="debit">−₹680</span></div>
-<div class="tx"><div class="txicon">⚡</div><div class="txinfo"><b>Electricity bill</b><small>28 Dec · 9:20 AM · Demo</small></div><span class="debit">−₹1,250</span></div></div><p class="note">All entries are illustrative sample transactions.</p>
-</section>
-<section id="services" class="page">
-<div class="subhead"><button class="back" onclick="go('home')">←</button><h2>All services</h2></div>
-<div class="tiles">
-<div class="tile" onclick="go('send')">➤<b>Send money</b><small>Demo transfer preview</small></div><div class="tile" onclick="go('receive')">▦<b>Receive money</b><small>Demo QR screen</small></div>
-<div class="tile" onclick="toast('Bill payments are demo-only')">⚡<b>Bill payments</b><small>Electricity, mobile & more</small></div><div class="tile" onclick="toast('Recharge is demo-only')">📱<b>Mobile recharge</b><small>Prepaid & postpaid</small></div>
-<div class="tile" onclick="toast('Rewards are demo-only')">🎁<b>Rewards</b><small>Offers and cashback UI</small></div><div class="tile" onclick="toast('Bank linking requires an authorised partner')">🏦<b>Bank accounts</b><small>Linking preview only</small></div>
-<div class="tile" onclick="go('scan')">▦<b>QR scanner</b><small>Scanner interface</small></div><div class="tile" onclick="go('profile')">⚙️<b>Settings</b><small>Language and security</small></div>
-</div>
-</section>
-<section id="profile" class="page">
-<div class="subhead"><button class="back" onclick="go('home')">←</button><h2>My profile</h2></div>
-<div class="card"><div style="display:flex;align-items:center;gap:13px"><div class="logo" style="width:52px;height:52px;border-radius:18px">A</div><div><b>ApnaPay User</b><div class="label">Demo profile · +91 XXXXX XXXXX</div></div></div></div>
-<div class="card"><div class="section-title" style="margin-top:0">Preferences</div><label class="label">App language</label><select class="field" id="language" onchange="setLanguage(this.value)"><option>English</option><option>हिन्दी</option><option>বাংলা</option><option>தமிழ்</option><option>తెలుగు</option><option>मराठी</option><option>ગુજરાતી</option><option>ಕನ್ನಡ</option><option>മലയാളം</option><option>ਪੰਜਾਬੀ</option></select>
-<div class="tx"><div class="txicon">🔐</div><div class="txinfo"><b>Security & privacy</b><small>PIN and privacy controls — demo UI</small></div><span>›</span></div>
-<div class="tx"><div class="txicon">🏦</div><div class="txinfo"><b>Bank accounts</b><small>Bank linking requires authorised partner</small></div><span>›</span></div>
-<div class="tx"><div class="txicon">❓</div><div class="txinfo"><b>Help & support</b><small>FAQs and contact support</small></div><span>›</span></div></div>
-<div class="card"><b>About ApnaPay</b><p class="note">ApnaPay V23 Smart Premium Demo. This prototype is not a bank, payment system or UPI app. Real payments require regulated partners, security reviews and NPCI/bank approvals.</p></div>
-</section>
+<section id="send" class="page"><div class="subhead"><button class="back" onclick="go('home')">←</button><h2>Send money</h2></div><div class="panel"><label class="label">Recipient name</label><input id="recipient" class="field" placeholder="Enter name"><label class="label">UPI ID (sample only)</label><input id="upi" class="field" placeholder="name@bank"><label class="label">Amount (₹)</label><input id="amount" class="field" type="number" min="1" placeholder="0.00"><button class="primary" onclick="previewPayment()">Preview demo transfer</button><p class="note">No payment is sent. Real UPI requires authorised banking/payment partners.</p></div></section>
+<section id="receive" class="page"><div class="subhead"><button class="back" onclick="go('home')">←</button><h2>Receive money</h2></div><div class="panel"><div class="qrbox"><b>Your sample QR</b><div class="qrart" id="qrart"></div><b>apnapay.demo@sample</b><p class="note">Decorative demo QR only. It cannot receive payments.</p></div><button class="primary" onclick="toast('Demo QR cannot receive real payments')">Share QR demo</button></div></section>
+<section id="scan" class="page"><div class="subhead"><button class="back" onclick="go('home')">←</button><h2>Smart QR scanner</h2></div><div class="panel"><div class="qrbox"><div style="font-size:65px">▦</div><b>Scan & Pay</b><p class="note">Camera scanning is not connected in this demo.</p></div><button class="primary" onclick="toast('Camera scanner is a demo placeholder')">Open scanner demo</button><button class="secondary" onclick="toast('Gallery QR scanning is not enabled')">Choose QR from gallery</button></div></section>
+<section id="history" class="page"><div class="subhead"><button class="back" onclick="go('home')">←</button><h2>Payment history</h2></div><input class="field" placeholder="Search transactions" oninput="filterHistory(this.value)"><div class="panel" id="historyList"><div class="tx"><div class="txico">☕</div><div class="txinfo"><b>Coffee Shop</b><small>Today · Demo</small></div><span class="debit">−₹240</span></div><div class="tx"><div class="txico">↙</div><div class="txinfo"><b>Received from Rahul</b><small>Yesterday · Demo</small></div><span class="credit">+₹1,500</span></div><div class="tx"><div class="txico">🛒</div><div class="txinfo"><b>Daily Needs Store</b><small>Yesterday · Demo</small></div><span class="debit">−₹680</span></div><div class="tx"><div class="txico">⚡</div><div class="txinfo"><b>Electricity Bill</b><small>28 Dec · Demo</small></div><span class="debit">−₹1,250</span></div></div><p class="note">Illustrative sample transactions only.</p></section>
+<section id="services" class="page"><div class="subhead"><button class="back" onclick="go('home')">←</button><h2>All services</h2></div><div class="tiles">
+<div class="tile" onclick="go('send')">➤<b>Send money</b><small>Transfer preview</small></div><div class="tile" onclick="go('receive')">▦<b>Receive money</b><small>Sample QR</small></div><div class="tile" onclick="toast('Bill payments are demo-only')">⚡<b>Bill payments</b><small>Bill payment preview</small></div><div class="tile" onclick="toast('Recharge is demo-only')">📱<b>Mobile recharge</b><small>Recharge preview</small></div><div class="tile" onclick="toast('Rewards are sample only')">🎁<b>Rewards</b><small>Offers and cashback</small></div><div class="tile" onclick="toast('Bank linking needs an authorised partner')">🏦<b>Bank accounts</b><small>Linking preview</small></div><div class="tile" onclick="go('help')">💬<b>Help centre</b><small>FAQs and support</small></div><div class="tile" onclick="go('profile')">⚙️<b>Settings</b><small>Language and privacy</small></div>
+</div></section>
+<section id="help" class="page"><div class="subhead"><button class="back" onclick="go('services')">←</button><h2>Help centre</h2></div><div class="panel"><input class="field" placeholder="Search help topics" oninput="toast('Help search is a demo')"><div class="faq"><button onclick="toggleFaq(this)">How do I send money? ＋</button><p>Open Send, enter sample recipient details and preview. This demo does not send payments.</p></div><div class="faq"><button onclick="toggleFaq(this)">Can I scan a real payment QR? ＋</button><p>Not in this prototype. A secure scanner and authorised payment integration are required.</p></div><div class="faq"><button onclick="toggleFaq(this)">How do I contact support? ＋</button><p>Support contact channels will be added when the official service is established.</p></div></div></section>
+<section id="profile" class="page"><div class="subhead"><button class="back" onclick="go('home')">←</button><h2>My profile</h2></div><div class="panel"><div style="display:flex;align-items:center;gap:12px"><div class="logo">A</div><div><b>ApnaPay User</b><div class="muted">Demo profile · +91 XXXXX XXXXX</div></div></div></div><div class="panel"><label class="label">App language</label><select class="field" onchange="toast('Selected: '+this.value+'. Some demo text remains English.')"><option>English</option><option>हिन्दी</option><option>বাংলা</option><option>தமிழ்</option><option>తెలుగు</option><option>मराठी</option><option>ગુજરાતી</option><option>ಕನ್ನಡ</option><option>മലയാളം</option><option>ਪੰਜਾਬੀ</option></select><div class="tx"><div class="txico">🔐</div><div class="txinfo"><b>Security & privacy</b><small>Demo settings only</small></div></div><div class="tx" onclick="go('help')"><div class="txico">❓</div><div class="txinfo"><b>Help & support</b><small>FAQs and assistance</small></div></div></div><div class="panel"><b>About ApnaPay</b><p class="note">V24 Premium UI prototype. Not a bank or live payment app. Real payments require regulated partners, security reviews and applicable approvals.</p></div></section>
 </main>
-<nav class="bottom">
-<button class="nav active" data-page="home" onclick="go('home')"><b>⌂</b>Home</button>
-<button class="nav" data-page="services" onclick="go('services')"><b>▦</b>Services</button>
-<button class="nav" data-page="scan" onclick="go('scan')"><b>⌗</b>Scan</button>
-<button class="nav" data-page="history" onclick="go('history')"><b>↗</b>History</button>
-<button class="nav" data-page="profile" onclick="go('profile')"><b>☺</b>Profile</button>
-</nav><div class="toast" id="toast"></div>
+<nav class="bottom"><button class="nav active" data-page="home" onclick="go('home')"><strong>⌂</strong>Home</button><button class="nav" data-page="services" onclick="go('services')"><strong>▦</strong>Services</button><button class="nav" data-page="scan" onclick="go('scan')"><strong>⌗</strong>Scan</button><button class="nav" data-page="history" onclick="go('history')"><strong>↗</strong>History</button><button class="nav" data-page="profile" onclick="go('profile')"><strong>☺</strong>Profile</button></nav><div class="toast" id="toast"></div>
 </div>
 <script>
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const page=document.getElementById(id);if(page)page.classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
-let toastTimer;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2600);}
-function sendDemo(){const name=document.getElementById('recipient').value.trim(),upi=document.getElementById('upi').value.trim(),amount=Number(document.getElementById('sendAmount').value);if(!name||!upi||!Number.isFinite(amount)||amount<=0){toast('Please enter a name, demo UPI ID and valid amount');return;}toast('Demo preview ready: ₹'+amount.toFixed(2)+' to '+name+'. No payment sent.');}
-function filterTx(q){document.querySelectorAll('#alltx .tx').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(q.toLowerCase())?'flex':'none');}
-function setLanguage(v){toast('Language selected: '+v+'. Some demo labels remain in English.');}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id)?.classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+let toastTimer;function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2600);}
+function previewPayment(){const n=document.getElementById('recipient').value.trim(),u=document.getElementById('upi').value.trim(),a=Number(document.getElementById('amount').value);if(!n||!u||!Number.isFinite(a)||a<=0){toast('Enter recipient, sample UPI ID and valid amount');return;}toast('Preview: ₹'+a.toFixed(2)+' to '+n+'. Nothing was sent.');}
+function filterHistory(q){document.querySelectorAll('#historyList .tx').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(q.toLowerCase())?'flex':'none');}
+function toggleFaq(btn){btn.parentElement.classList.toggle('open');}
 document.getElementById('greeting').textContent=(new Date().getHours()<12?'Good morning':new Date().getHours()<17?'Good afternoon':'Good evening')+' 👋';
-const qr=document.getElementById('qr');for(let i=0;i<81;i++){const s=document.createElement('i');qr.appendChild(s);}
-</script>
-</body>
-</html>
+for(let i=0;i<81;i++){const cell=document.createElement('i');document.getElementById('qrart').appendChild(cell);}
+</script></body></html>
