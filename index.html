@@ -1,336 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#39236f">
-<title>ApnaPay 2.0</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087f8c"><title>ApnaPay V20</title>
 <style>
-:root{--p:#39236f;--bg:#f7f5fc;--line:#e5e1ed}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#211b2c}
-header{background:white;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:bold;color:var(--p)}
-.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#7045bd,#39236f);color:white;display:grid;place-items:center}
-.avatar{width:45px;height:45px;border-radius:50%;object-fit:cover;background:#eee}
-main{max-width:650px;margin:auto;padding:22px 16px 100px}
-h1{font-size:27px}
-h2{font-size:19px}
-.card{background:white;border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0}
-.wallet{background:linear-gradient(120deg,#39236f,#7448a8);color:white;padding:25px;border-radius:25px;margin:25px 0}
-.balance{font-size:37px;font-weight:bold;margin:15px 0}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.action{background:white;border:1px solid var(--line);border-radius:17px;padding:16px 4px;text-align:center;font-size:12px;cursor:pointer}
-.action span{display:block;font-size:25px;color:var(--p);margin-bottom:9px}
-button{cursor:pointer}
-.primary{width:100%;padding:15px;background:var(--p);color:white;border:0;border-radius:12px;font-size:16px;font-weight:bold;margin-top:12px}
-.secondary{padding:12px 17px;border:0;border-radius:12px;background:#eee8fa;color:var(--p);font-weight:bold}
-label{display:block;margin:16px 0 7px;font-weight:bold}
-input,select{width:100%;padding:15px;border:1px solid #ccc;border-radius:12px;font-size:16px;background:white}
-.page{display:none}.page.active{display:block}
-.note{color:#777;font-size:13px;line-height:1.5}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0}
-nav button{border:0;background:none;color:#777;font-size:13px}
-nav button.active{color:var(--p);font-weight:bold}
-nav span{display:block;font-size:22px;margin-bottom:4px}
-.entry{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
-#photoPreview{width:85px;height:85px;border-radius:50%;object-fit:cover;display:none}
-</style>
-</head>
-<body>
-<header>
- <div class="brand"><div class="logo">A</div>ApnaPay</div>
- <img id="topPhoto" class="avatar" alt="Profile" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Ccircle cx='25' cy='25' r='25' fill='%23eee8fa'/%3E%3Ctext x='25' y='33' text-anchor='middle' font-size='23' fill='%2339266f'%3EA%3C/text%3E%3C/svg%3E">
-</header>
-
+:root{--p:#087f8c;--p2:#22b8a7;--bg:#f1f8f8;--ink:#142d35;--muted:#647b80;--line:#dcebed;--green:#13865b;--red:#c34d5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}.app{max-width:480px;margin:auto;min-height:100dvh;padding-bottom:88px}
+header{padding:18px;color:#fff;background:linear-gradient(135deg,#064e62,#08a99c);border-radius:0 0 26px 26px}.top{display:flex;align-items:center;justify-content:space-between}.logo{font-size:24px;font-weight:900}.logo span{color:#ffe36e}.top select{width:auto;margin:0;color:white;background:#ffffff20;border:1px solid #ffffff66;border-radius:18px;padding:7px}.top option{color:#222}.greet{font-size:13px;opacity:.9;margin-top:20px}.balance{font-size:30px;font-weight:850;margin-top:2px}.tiny{font-size:12px;opacity:.82}.headrow{display:flex;justify-content:space-between;align-items:center}
+main{padding:15px}.page{display:none}.page.active{display:block}.card{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px #28115c08}.card h3{font-size:16px;margin:0 0 13px}.muted{color:var(--muted);font-size:13px}.notice{font-size:12px;color:#66588a;background:#f0ecff;border-radius:12px;padding:11px;line-height:1.5}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}.quick button{border:0;background:#fff;border-radius:15px;padding:11px 2px;color:var(--ink);font-weight:700}.ico{width:40px;height:40px;border-radius:13px;background:#e1f5f2;color:var(--p);display:grid;place-items:center;margin:0 auto 7px;font-size:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.feature{border:0;background:#faf9ff;border-radius:13px;padding:11px 4px;color:var(--ink);font-size:12px;font-weight:700}.feature i{font-style:normal;font-size:21px;display:block;margin-bottom:5px}
+.btn{border:0;border-radius:13px;padding:13px 14px;background:var(--p);color:#fff;font-size:14px;font-weight:800;width:100%;cursor:pointer}.btn.alt{background:#f0ecff;color:var(--p)}.btn.danger{background:#fff0f1;color:var(--red)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+label{font-size:13px;font-weight:700;display:block;margin-top:5px}input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;margin:6px 0 12px;outline:none;color:var(--ink)}input:focus,select:focus,textarea:focus{border-color:var(--p)}textarea{min-height:75px;resize:vertical}
+.rowitem{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.rowitem:last-child{border:0}.avatar{width:40px;height:40px;border-radius:13px;background:#f0ecff;color:var(--p);display:grid;place-items:center;font-weight:850}.details{flex:1;min-width:0}.details b{display:block;font-size:14px;overflow-wrap:anywhere}.details small{color:var(--muted)}.amount{font-weight:850;white-space:nowrap;color:var(--red)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid var(--line);padding:7px 3px calc(7px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:none;color:var(--muted);font-size:10px;padding:3px}nav strong{display:block;font-size:20px;margin-bottom:2px}nav button.active{color:var(--p);font-weight:850}
+.qr{width:185px;height:185px;border:1px dashed #b6a7e9;border-radius:16px;margin:12px auto;display:grid;place-items:center;text-align:center;color:var(--p);background:#faf9ff}.empty{text-align:center;padding:20px;color:var(--muted);font-size:13px}.chip{font-size:11px;color:#7356c7;background:#f0ecff;border-radius:20px;padding:4px 8px}.toast{position:fixed;bottom:94px;left:50%;transform:translateX(-50%);background:#211b35;color:white;padding:11px 16px;border-radius:22px;z-index:9;display:none;font-size:13px;max-width:90%;text-align:center}.divider{height:1px;background:var(--line);margin:12px 0}.auth{min-height:75vh;display:grid;place-items:center;padding:22px}.authbox{width:100%;max-width:420px;background:#fff;border-radius:22px;padding:22px;box-shadow:0 8px 30px #28115c10}.authlogo{font-size:28px;font-weight:900;color:var(--p);margin-bottom:6px}.authlogo span{color:#edb934}
+</style></head>
+<body><div class="app">
+<header><div class="top"><div class="logo">Apna<span>Pay</span></div><select id="lang" aria-label="Language"><option value="hi">हिंदी</option><option value="en">English</option></select></div><div class="greet" id="greet">नमस्ते, Aman 👋</div><div class="headrow"><div><div class="balance">₹ 12,450.00</div><div class="tiny" id="balanceNote">डेमो बैलेंस · असली बैंक बैलेंस नहीं</div></div><span class="chip">V20 ULTIMATE DEMO</span></div></header>
 <main>
-<section class="page active" id="home">
- <div class="note" id="hello">Namaste 👋</div>
- <h1 id="homeTitle">Aapka ApnaPay</h1>
- <div class="wallet">
-  <div>Demo wallet balance</div>
-  <div class="balance">₹10,000.00</div>
-  <small>Sample balance only • Real money nahi</small>
- </div>
- <h2>Pay & Transfer</h2>
- <div class="card grid">
-  <button class="action" onclick="show('send')"><span>➤</span>Send Money</button>
-  <button class="action" onclick="show('receive')"><span>▦</span>Receive</button>
-  <button class="action" onclick="show('scan')"><span>⌗</span>Scan QR</button>
-  <button class="action" onclick="show('bank')"><span>▤</span>Bank</button>
- </div>
- <h2>Recharge & Bills</h2>
- <div class="card grid">
-  <button class="action" onclick="show('mobile')"><span>▣</span>Mobile</button>
-  <button class="action" onclick="show('electricity')"><span>ϟ</span>Electricity</button>
-  <button class="action" onclick="show('rent')"><span>⌂</span>Rent</button>
-  <button class="action" onclick="show('more')"><span>•••</span>More</button>
- </div>
- <h2>Quick contacts</h2>
- <div class="card">＋ Add new &nbsp;&nbsp; Rahul &nbsp;&nbsp; Amit &nbsp;&nbsp; Priya</div>
- <div class="card note">ApnaPay 2.0 • Demo application. No real money transfer.</div>
+<section id="home" class="page active">
+<div class="quick"><button onclick="go('send')"><span class="ico">↗</span>भेजें</button><button onclick="go('receive')"><span class="ico">▦</span>प्राप्त करें</button><button onclick="go('scan')"><span class="ico">▣</span>स्कैन</button><button onclick="go('history')"><span class="ico">↻</span>इतिहास</button></div>
+<div class="card"><h3>आपकी सेवाएँ</h3><div class="grid3"><button class="feature" onclick="go('recharge')"><i>📱</i>रिचार्ज</button><button class="feature" onclick="go('bills')"><i>💡</i>बिजली बिल</button><button class="feature" onclick="go('bills')"><i>💧</i>पानी बिल</button><button class="feature" onclick="go('bills')"><i>📺</i>DTH</button><button class="feature" onclick="go('bills')"><i>🚘</i>FASTag</button><button class="feature" onclick="go('offers')"><i>🎁</i>ऑफर</button></div></div>
+<div class="card"><h3>ApnaPay Smart Tools</h3><div class="twocol"><button class="btn alt" onclick="go('budget')">मासिक बजट</button><button class="btn alt" onclick="go('split')">बिल बाँटें</button><button class="btn alt" onclick="go('contacts')">पसंदीदा लोग</button><button class="btn alt" onclick="go('statement')">स्टेटमेंट</button></div></div>
+<div class="card"><h3>पैसे भेजें</h3><div class="twocol"><button class="btn" onclick="go('send')">UPI ID / मोबाइल</button><button class="btn alt" onclick="go('receive')">मेरा QR</button></div></div>
+<div class="card"><h3>हाल के लेन-देन</h3><div id="recent"></div><button class="btn alt" style="margin-top:9px" onclick="go('history')">सभी देखें</button></div>
+<div class="card"><h3>अकाउंट और सहायता</h3><div class="twocol"><button class="btn alt" onclick="go('bank')">बैंक अकाउंट</button><button class="btn alt" onclick="go('profile')">मेरी प्रोफाइल</button><button class="btn alt" onclick="go('security')">सुरक्षा केंद्र</button><button class="btn alt" onclick="go('support')">मदद</button></div></div>
+<div class="notice">V20 एक प्रोटोटाइप है। असली बैंक बैलेंस, UPI भुगतान, QR भुगतान और बिल भुगतान सक्रिय नहीं हैं।</div>
 </section>
+<section id="send" class="page"><div class="card"><h3>UPI से पैसे भेजें — डेमो</h3><form id="payForm"><label>UPI ID</label><input id="upi" placeholder="name@bank" required><label>राशि (₹)</label><input id="amount" type="number" min="1" max="100000" step=".01" placeholder="500" required><label>नोट</label><input id="note" maxlength="50" placeholder="भुगतान का कारण"><button class="btn">डेमो रिकॉर्ड सेव करें</button></form><p class="notice">यह केवल इस ब्राउज़र में रिकॉर्ड सेव करता है; पैसा ट्रांसफर नहीं होता। UPI PIN/OTP न डालें।</p></div></section>
+<section id="receive" class="page"><div class="card"><h3>पैसे प्राप्त करें</h3><div class="qr"><div><div style="font-size:48px">▦</div><b>ApnaPay Demo QR</b><div class="muted">असली भुगतान QR नहीं</div></div></div><label>Demo UPI ID</label><input value="aman@apnapay" readonly><button class="btn" onclick="copyDemo()">डेमो UPI ID कॉपी करें</button></div></section>
+<section id="scan" class="page"><div class="card"><h3>QR स्कैनर</h3><div class="qr"><div><div style="font-size:48px">▣</div><b>Scanner Demo</b><div class="muted">कैमरा और UPI नेटवर्क कनेक्ट नहीं है</div></div></div><button class="btn" onclick="toast('कैमरा और UPI इंटीग्रेशन अधिकृत पार्टनर के साथ जोड़ा जाएगा')">स्कैनर स्थिति</button></div></section>
+<section id="history" class="page"><div class="card"><h3>लेन-देन इतिहास</h3><input id="search" placeholder="UPI ID या नोट खोजें" oninput="renderHistory()"><div id="historyList"></div><div class="twocol"><button class="btn alt" onclick="exportCSV()">CSV डाउनलोड</button><button class="btn danger" onclick="clearHistory()">इतिहास मिटाएँ</button></div></div></section>
+<section id="recharge" class="page"><div class="card"><h3>मोबाइल रिचार्ज — डेमो</h3><label>मोबाइल नंबर</label><input id="mobile" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर"><label>ऑपरेटर</label><select id="operator"><option>Jio</option><option>Airtel</option><option>Vi</option><option>BSNL</option></select><label>राशि (₹)</label><input id="rechargeAmount" type="number" min="1" placeholder="299"><button class="btn" onclick="serviceDemo('recharge')">डेमो जारी रखें</button><p class="notice">रिचार्ज API जुड़ी नहीं है। कोई रिचार्ज नहीं होगा।</p></div></section>
+<section id="bills" class="page"><div class="card"><h3>बिल भुगतान — डेमो</h3><label>बिल प्रकार</label><select id="billType"><option>बिजली बिल</option><option>पानी बिल</option><option>DTH</option><option>FASTag</option></select><label>कंज्यूमर नंबर</label><input id="consumer" placeholder="कंज्यूमर नंबर"><label>राशि (₹)</label><input id="billAmount" type="number" min="1" placeholder="राशि"><button class="btn" onclick="serviceDemo('bill')">डेमो जारी रखें</button><p class="notice">बिलर नेटवर्क उपलब्ध नहीं है। वास्तविक भुगतान नहीं होगा।</p></div></section>
+<section id="offers" class="page"><div class="card"><h3>ऑफर और रिवॉर्ड्स</h3><div class="empty">🎁<br>ऑफर और कैशबैक भविष्य के संस्करण में आएँगे।<br>अभी कोई वास्तविक रिवॉर्ड उपलब्ध नहीं है।</div></div></section>
+<section id="bank" class="page"><div class="card"><h3>बैंक अकाउंट</h3><p class="notice">बैंक लिंकिंग उपलब्ध नहीं है। असली UPI सेवा के लिए अधिकृत बैंक/PSP पार्टनर, सुरक्षा समीक्षा और लागू अनुमतियाँ जरूरी हैं।</p><button class="btn alt" onclick="toast('बैंक लिंकिंग अभी डेमो में उपलब्ध नहीं है')">बैंक जोड़ें</button></div></section>
+<section id="profile" class="page"><div class="card"><h3>मेरी प्रोफाइल</h3><label>नाम</label><input id="name" value="Aman"><label>डेमो UPI ID</label><input value="aman@apnapay" readonly><button class="btn" onclick="saveProfile()">प्रोफाइल सेव करें</button></div><div class="card"><h3>अकाउंट</h3><div class="twocol"><button class="btn alt" onclick="go('security')">सुरक्षा</button><button class="btn alt" onclick="go('support')">सहायता</button><button class="btn alt" onclick="go('settings')">सेटिंग</button><button class="btn danger" onclick="logoutDemo()">लॉग आउट</button></div></div></section>
+<section id="security" class="page"><div class="card"><h3>सुरक्षा केंद्र</h3><p class="notice">यह डेमो OTP, PIN लॉक, डिवाइस बाइंडिंग या बैंक-स्तर की सुरक्षा लागू नहीं करता। वास्तविक सेवा से पहले सर्वर-साइड प्रमाणीकरण और सुरक्षा समीक्षा जरूरी है।</p><ul class="muted"><li>UPI PIN/OTP किसी से साझा न करें।</li><li>अनजान लिंक पर बैंक विवरण न भरें।</li><li>पैसा प्राप्त करने के लिए UPI PIN डालने की जरूरत नहीं होती।</li></ul></div></section>
+<section id="support" class="page"><div class="card"><h3>मदद और सपोर्ट</h3><label>समस्या लिखें</label><textarea id="feedback" placeholder="अपनी समस्या लिखें"></textarea><button class="btn" onclick="saveFeedback()">डेमो फीडबैक सेव करें</button><p class="notice">फीडबैक केवल इसी डिवाइस पर सेव होगा, सहायता टीम को नहीं भेजा जाएगा।</p></div></section>
+<section id="settings" class="page"><div class="card"><h3>सेटिंग</h3><label>भाषा</label><select id="lang2" onchange="setLang(this.value)"><option value="hi">हिंदी</option><option value="en">English</option></select><p class="muted">ApnaPay V20 · Demo build</p><button class="btn danger" onclick="resetDemo()">डेमो डेटा रीसेट करें</button></div></section>
 
-<section class="page" id="send">
- <h1>Send Money</h1>
- <div class="card">
-  <p class="note">Yeh demo entry hai. Koi asli paisa transfer nahi hoga.</p>
-  <label>Receiver ka naam</label><input id="receiver" placeholder="Naam likhein">
-  <label>UPI ID (demo)</label><input id="upi" placeholder="amit@upi">
-  <label>Amount (₹)</label><input id="amount" type="number" min="1" placeholder="500">
-  <button class="primary" onclick="sendDemo()">Continue</button>
- </div>
-</section>
+<section id="budget" class="page"><div class="card"><h3>मासिक बजट प्लानर</h3><p class="muted">अपने खर्च का निजी डेमो बजट बनाएँ।</p><label>मासिक बजट (₹)</label><input id="budgetLimit" type="number" min="1" placeholder="20000"><label>इस महीने का खर्च (₹)</label><input id="budgetSpent" type="number" min="0" placeholder="8500"><button class="btn" onclick="saveBudget()">बजट सेव करें</button><div id="budgetResult" class="notice" style="margin-top:12px">बजट सेट करने के बाद स्थिति यहाँ दिखेगी।</div></div></section>
+<section id="split" class="page"><div class="card"><h3>बिल बाँटें</h3><label>कुल बिल (₹)</label><input id="splitTotal" type="number" min="1" placeholder="1200"><label>कितने लोगों में?</label><input id="splitPeople" type="number" min="1" max="50" value="2"><button class="btn" onclick="splitBill()">हिसाब लगाएँ</button><div id="splitResult" class="notice" style="margin-top:12px">हर व्यक्ति का हिस्सा यहाँ दिखेगा।</div></div></section>
+<section id="contacts" class="page"><div class="card"><h3>पसंदीदा लोग</h3><label>नाम</label><input id="favName" placeholder="नाम"><label>डेमो UPI ID</label><input id="favUpi" placeholder="name@bank"><button class="btn" onclick="addFav()">पसंदीदा में जोड़ें</button><div class="divider"></div><div id="favList"></div><p class="notice">ये संपर्क केवल इस डिवाइस पर सेव होंगे। किसी को भुगतान नहीं किया जाएगा।</p></div></section>
+<section id="statement" class="page"><div class="card"><h3>मासिक स्टेटमेंट</h3><p class="muted">ApnaPay डेमो रिकॉर्ड का सारांश</p><div id="statementSummary"></div><button class="btn" onclick="go('history')">पूरा इतिहास देखें</button><p class="notice" style="margin-top:10px">यह बैंक स्टेटमेंट नहीं है; इसमें केवल इस डेमो में सेव रिकॉर्ड शामिल हैं।</p></div></section>
 
-<section class="page" id="receive">
- <h1>Receive Money</h1>
- <div class="card">
-  <p>ApnaPay Demo QR</p>
-  <div style="font-size:90px;text-align:center">▦</div>
-  <p class="note">Demo QR only. Isse real payment nahi milega.</p>
- </div>
-</section>
-<section class="page" id="scan">
-  <h1>Scan QR</h1>
-  <div class="card">
-    <video id="qrVideo" style="width:100%;border-radius:15px" playsinline></video>
-    <p id="qrResult" class="note">QR स्कैन करने के लिए कैमरा चालू करें।</p>
-    <button class="primary" onclick="startQR()">Start Scanner</button>
-    <button class="secondary" onclick="stopQR()">Stop Camera</button>
-  </div>
-</section>
-
-
-<section class="page" id="bank">
- <h1>Bank Account</h1>
- <div class="card"><p>Demo bank account</p><p class="note">Real bank linking abhi available nahi hai.</p></div>
-</section>
-
-<section class="page" id="mobile">
- <h1>Mobile Recharge</h1>
- <div class="card"><label>Mobile number</label><input placeholder="10 digit mobile number"><label>Amount</label><input type="number" placeholder="199"><button class="primary" onclick="alert('Demo only. No recharge performed.')">Continue</button></div>
-</section>
-
-<section class="page" id="electricity">
- <h1>Electricity Bill</h1>
- <div class="card"><label>Consumer number</label><input placeholder="Consumer number"><label>Amount</label><input type="number" placeholder="Amount"><button class="primary" onclick="alert('Demo only. No bill paid.')">Continue</button></div>
-</section>
-
-<section class="page" id="rent">
- <h1>Rent Payment</h1>
- <div class="card"><label>Receiver name</label><input placeholder="Name"><label>Amount</label><input type="number" placeholder="Amount"><button class="primary" onclick="alert('Demo only. No payment made.')">Continue</button></div>
-</section>
-
-<section class="page" id="more">
- <h1>More Services</h1>
- <div class="card">Other services will be added in future updates.</div>
-</section>
-
-<section class="page" id="history">
- <h1>Transaction History</h1>
- <div class="card" id="historyList">No transactions yet.</div>
-</section>
-
-<section class="page" id="profile">
- <h1>Profile & Settings</h1>
- <div class="card">
-  <img id="photoPreview" alt="Profile photo">
-  <label>Profile Photo</label>
-  <input type="file" accept="image/*" onchange="setPhoto(event)">
-  <label>Your Name</label>
-  <input id="userName" placeholder="Apna naam likhein">
-  <label>Mobile Number</label>
-  <input id="mobileNumber" type="tel" maxlength="10" placeholder="10 digit mobile number">
-  <label>Language / भाषा</label>
-  <select id="language" onchange="changeLanguage()">
-   <option value="hi">हिन्दी</option>
-   <option value="en">English</option>
-   <option value="bn">বাংলা</option>
-   <option value="ta">தமிழ்</option>
-   <option value="te">తెలుగు</option>
-   <option value="mr">मराठी</option>
-  </select>
-  <button class="primary" onclick="saveProfile()">Save Profile</button>
-  <p class="note" id="saveMessage"></p>
-  <button class="secondary" onclick="clearHistory()">Demo history clear karein</button>
- </div>
-</section>
+<section id="auth" class="page"><div class="auth"><div class="authbox"><div class="authlogo">Apna<span>Pay</span></div><h3>डेमो लॉगिन / साइनअप</h3><p class="muted">यह स्थानीय डेमो है; असली OTP नहीं भेजा जाता।</p><label>नाम</label><input id="authName" placeholder="आपका नाम"><label>मोबाइल नंबर</label><input id="authMobile" inputmode="numeric" maxlength="10" placeholder="10 अंकों का नंबर"><button class="btn" onclick="demoLogin()">डेमो प्रोफाइल बनाएं</button><p class="notice" style="margin-top:12px">किसी असली बैंक या मोबाइल नेटवर्क से कनेक्शन नहीं है।</p></div></div></section>
 </main>
-
-<nav>
- <button class="active" data-id="home" onclick="show('home',this)"><span>⌂</span>Home</button>
- <button data-id="send" onclick="show('send',this)"><span>➤</span>Pay</button>
- <button data-id="history" onclick="show('history',this)"><span>◷</span>History</button>
- <button data-id="profile" onclick="show('profile',this)"><span>♙</span>Profile</button>
-</nav>
-
+<nav><button class="active" data-page="home" onclick="go('home')"><strong>⌂</strong>होम</button><button data-page="send" onclick="go('send')"><strong>↗</strong>पे</button><button data-page="scan" onclick="go('scan')"><strong>▣</strong>स्कैन</button><button data-page="history" onclick="go('history')"><strong>↻</strong>इतिहास</button><button data-page="profile" onclick="go('profile')"><strong>♙</strong>प्रोफाइल</button></nav><div id="toast" class="toast"></div></div>
 <script>
 const $=id=>document.getElementById(id);
-let historyData=JSON.parse(localStorage.getItem('apnapay_history')||'[]');
-let profile=JSON.parse(localStorage.getItem('apnapay_profile')||'{}');
+// Upgrade the existing ApnaPay V9 installation in place.
+(function migrateV9Data(){
+  const pairs=[['apnapay_v9_records','apnapay_v20_records'],['apnapay_v9_name','apnapay_v20_name'],['apnapay_v9_demo_mobile','apnapay_v20_demo_mobile'],['apnapay_v9_feedback','apnapay_v20_feedback']];
+  for(const [oldKey,newKey] of pairs){if(localStorage.getItem(newKey)===null){const value=localStorage.getItem(oldKey);if(value!==null)localStorage.setItem(newKey,value);}}
+  localStorage.setItem('apnapay_app_version','20');
+})();
+let records=[];try{const x=JSON.parse(localStorage.getItem('apnapay_v20_records')||'[]');records=Array.isArray(x)?x:[]}catch(e){records=[]}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>$('toast').style.display='none',2400)}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='history')renderHistory();if(id==='home')renderRecent();if(id==='contacts')renderFavs();if(id==='statement')renderStatement();window.scrollTo(0,0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){try{localStorage.setItem('apnapay_v20_records',JSON.stringify(records))}catch(e){toast('डेटा सेव नहीं हो पाया')}}
+function row(r){return `<div class="rowitem"><div class="avatar">↑</div><div class="details"><b>${esc(r.note||'Demo payment')}</b><small>${esc(r.upi)} · ${esc(r.date)}</small></div><div class="amount">−₹${Number(r.amount).toFixed(2)}</div></div>`}
+function renderRecent(){$('recent').innerHTML=records.length?records.slice(0,3).map(row).join(''):'<div class="empty">अभी कोई डेमो ट्रांजैक्शन नहीं है।</div>'}
+function renderHistory(){let q=$('search').value.toLowerCase();let a=records.filter(r=>(r.upi+' '+r.note).toLowerCase().includes(q));$('historyList').innerHTML=a.length?a.map(row).join(''):'<div class="empty">कोई रिकॉर्ड नहीं मिला।</div>'}
+$('payForm').addEventListener('submit',e=>{e.preventDefault();let upi=$('upi').value.trim(),amount=Number($('amount').value);if(!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(upi)){toast('सही UPI ID दर्ज करें');return}if(!Number.isFinite(amount)||amount<1||amount>100000){toast('₹1 से ₹1,00,000 तक राशि दर्ज करें');return}if(!confirm('यह केवल डेमो रिकॉर्ड है। कोई असली पैसा नहीं भेजा जाएगा। जारी रखें?'))return;records.unshift({upi,amount,note:$('note').value.trim(),date:new Date().toLocaleString('en-IN')});persist();e.target.reset();toast('डेमो रिकॉर्ड सेव हो गया');go('history')});
+function copyDemo(){if(navigator.clipboard?.writeText)navigator.clipboard.writeText('aman@apnapay').then(()=>toast('डेमो UPI ID कॉपी हुई')).catch(()=>toast('aman@apnapay'));else toast('aman@apnapay')}
+function saveProfile(){let n=$('name').value.trim()||'Aman';localStorage.setItem('apnapay_v20_name',n);$('greet').textContent='नमस्ते, '+n+' 👋';toast('प्रोफाइल सेव हो गई')}
+function exportCSV(){let rows=[['UPI ID','Amount','Note','Date'],...records.map(r=>[r.upi,r.amount,r.note,r.date])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));let a=document.createElement('a');a.href=u;a.download='apnapay-v20-history.csv';a.click();URL.revokeObjectURL(u)}
+function clearHistory(){if(!confirm('सभी डेमो रिकॉर्ड मिटाएँ?'))return;records=[];persist();renderHistory();renderRecent();toast('इतिहास साफ हो गया')}
+function serviceDemo(type){let n=type==='recharge'?$('mobile').value.trim():$('consumer').value.trim(),a=Number(type==='recharge'?$('rechargeAmount').value:$('billAmount').value);if(!n||!Number.isFinite(a)||a<=0){toast('सभी जानकारी सही भरें');return}if(type==='recharge'&&!/^\d{10}$/.test(n)){toast('10 अंकों का मोबाइल नंबर डालें');return}toast('डेमो स्क्रीन — भुगतान सेवा कनेक्ट नहीं है')}
+function saveFeedback(){let v=$('feedback').value.trim();if(!v){toast('पहले समस्या लिखें');return}localStorage.setItem('apnapay_v20_feedback',v);$('feedback').value='';toast('फीडबैक इस डिवाइस पर सेव हुआ')}
+function demoLogin(){let n=$('authName').value.trim(),m=$('authMobile').value.trim();if(!n||!/^\d{10}$/.test(m)){toast('नाम और 10 अंकों का मोबाइल नंबर भरें');return}localStorage.setItem('apnapay_v20_name',n);localStorage.setItem('apnapay_v20_demo_mobile',m);$('name').value=n;$('greet').textContent='नमस्ते, '+n+' 👋';toast('डेमो प्रोफाइल बन गई — OTP सत्यापन नहीं हुआ');go('home')}
+function logoutDemo(){if(confirm('डेमो प्रोफाइल से लॉग आउट करें?'))go('auth')}
+function resetDemo(){if(!confirm('डेमो में सेव किया डेटा मिटाना है?'))return;records=[];['apnapay_v20_records','apnapay_v20_name','apnapay_v20_demo_mobile','apnapay_v20_feedback'].forEach(k=>localStorage.removeItem(k));$('name').value='Aman';$('greet').textContent='नमस्ते, Aman 👋';renderRecent();toast('डेमो डेटा रीसेट हो गया')}
 
-function show(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- $(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- const target=btn||document.querySelector('nav button[data-id="'+id+'"]');
- if(target)target.classList.add('active');
- if(id==='history')renderHistory();
-}
+function saveBudget(){let l=Number($('budgetLimit').value),v=Number($('budgetSpent').value);if(l<=0||v<0||!Number.isFinite(l)||!Number.isFinite(v)){toast('सही बजट और खर्च दर्ज करें');return}localStorage.setItem('apnapay_v20_budget',JSON.stringify({l,v}));showBudget(l,v);toast('बजट सेव हो गया')}
+function showBudget(l,v){let left=l-v;$('budgetResult').textContent=`कुल बजट: ₹${l.toFixed(2)} · खर्च: ₹${v.toFixed(2)} · ${left>=0?'बाकी':'बजट से अधिक'}: ₹${Math.abs(left).toFixed(2)}`}
+function splitBill(){let t=Number($('splitTotal').value),n=Number($('splitPeople').value);if(t<=0||n<1||n>50||!Number.isInteger(n)){toast('कुल बिल और लोगों की संख्या सही भरें');return}$('splitResult').textContent=`हर व्यक्ति का हिस्सा: ₹${(t/n).toFixed(2)}`}
+function addFav(){let n=$('favName').value.trim(),u=$('favUpi').value.trim();if(!n||!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(u)){toast('नाम और सही डेमो UPI ID भरें');return}let a=JSON.parse(localStorage.getItem('apnapay_v20_favs')||'[]');if(a.length>=20){toast('अधिकतम 20 पसंदीदा संपर्क');return}a.push({n,u});localStorage.setItem('apnapay_v20_favs',JSON.stringify(a));$('favName').value='';$('favUpi').value='';renderFavs();toast('संपर्क सेव हुआ')}
+function renderFavs(){let a=JSON.parse(localStorage.getItem('apnapay_v20_favs')||'[]');$('favList').innerHTML=a.length?a.map((x,i)=>`<div class="rowitem"><div class="avatar">${esc(x.n.slice(0,1).toUpperCase())}</div><div class="details"><b>${esc(x.n)}</b><small>${esc(x.u)}</small></div><button class="btn alt" style="width:auto;padding:8px" onclick="useFav(${i})">भेजें</button></div>`).join(''):'<div class="empty">अभी कोई पसंदीदा संपर्क नहीं।</div>'}
+function useFav(i){let a=JSON.parse(localStorage.getItem('apnapay_v20_favs')||'[]');$('upi').value=a[i]?.u||'';go('send')}
+function renderStatement(){let total=records.reduce((s,r)=>s+Number(r.amount||0),0);$('statementSummary').innerHTML=`<div class="rowitem"><div class="details"><b>डेमो रिकॉर्ड</b><small>कुल लेन-देन</small></div><b>${records.length}</b></div><div class="rowitem"><div class="details"><b>कुल डेमो राशि</b><small>सभी सेव रिकॉर्ड</small></div><b>₹${total.toFixed(2)}</b></div>`}
+try{let b=JSON.parse(localStorage.getItem('apnapay_v20_budget')||'null');if(b){$('budgetLimit').value=b.l;$('budgetSpent').value=b.v;showBudget(b.l,b.v)}}catch(e){}
 
-function sendDemo(){
- const name=$('receiver').value.trim();
- const upi=$('upi').value.trim();
- const amount=Number($('amount').value);
- if(!name||!upi||!Number.isFinite(amount)||amount<=0){
-  alert('Naam, UPI ID aur valid amount bhariye.');return;
- }
- historyData.unshift({name,upi,amount,date:new Date().toLocaleDateString()});
- localStorage.setItem('apnapay_history',JSON.stringify(historyData));
- alert('Demo entry saved. Real money transfer nahi hua.');
- $('receiver').value='';$('upi').value='';$('amount').value='';
- show('history');
-}
-
-function renderHistory(){
- $('historyList').innerHTML=historyData.length?historyData.map(x=>
- '<div class="entry"><div><b>'+safe(x.name)+'</b><div class="note">Demo • '+safe(x.date)+'</div></div><b>₹'+Number(x.amount).toFixed(2)+'</b></div>'
- ).join(''):'No transactions yet.';
-}
-function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function clearHistory(){
- if(confirm('Demo history clear karein?')){
-  historyData=[];localStorage.removeItem('apnapay_history');renderHistory();
- }
-}
-function saveProfile(){
- profile.name=$('userName').value.trim();
- profile.mobile=$('mobileNumber').value.trim();
- profile.lang=$('language').value;
- if(profile.mobile&&!/^\d{10}$/.test(profile.mobile)){alert('10 digit mobile number likhein.');return;}
- localStorage.setItem('apnapay_profile',JSON.stringify(profile));
- $('hello').textContent='Namaste 👋 '+(profile.name||'');
- $('saveMessage').textContent='Profile saved successfully!';
- changeLanguage();
-}
-function setPhoto(e){
- const file=e.target.files[0];if(!file)return;
- if(file.size>1500000){alert('Photo 1.5 MB se chhoti rakhein.');return;}
- const reader=new FileReader();
- reader.onload=()=>{
-  profile.photo=reader.result;
-  localStorage.setItem('apnapay_profile',JSON.stringify(profile));
-  updatePhoto();
- };
- reader.readAsDataURL(file);
-}
-function updatePhoto(){
- if(profile.photo){
-  $('topPhoto').src=profile.photo;
-  $('photoPreview').src=profile.photo;
-  $('photoPreview').style.display='block';
- }
-}
-const translations={
- hi:{home:'आपका अपना ApnaPay',send:'पैसे भेजें',history:'लेन-देन इतिहास',profile:'प्रोफाइल और सेटिंग'},
- en:{home:'Your ApnaPay',send:'Send Money',history:'Transaction History',profile:'Profile & Settings'},
- bn:{home:'আপনার ApnaPay',send:'টাকা পাঠান',history:'লেনদেনের ইতিহাস',profile:'প্রোফাইল ও সেটিংস'},
- ta:{home:'உங்கள் ApnaPay',send:'பணம் அனுப்பு',history:'பரிவர்த்தனை வரலாறு',profile:'சுயவிவரம் மற்றும் அமைப்புகள்'},
- te:{home:'మీ ApnaPay',send:'డబ్బు పంపండి',history:'లావాదేవీ చరిత్ర',profile:'ప్రొఫైల్ మరియు సెట్టింగ్‌లు'},
- mr:{home:'तुमचे ApnaPay',send:'पैसे पाठवा',history:'व्यवहार इतिहास',profile:'प्रोफाइल आणि सेटिंग्ज'}
-};
-function changeLanguage(){
- const t=translations[$('language').value]||translations.hi;
- $('homeTitle').textContent=t.home;
- document.querySelector('nav button[data-id="send"]').innerHTML='<span>➤</span>'+t.send;
- document.querySelector('nav button[data-id="history"]').innerHTML='<span>◷</span>'+t.history;
- document.querySelector('nav button[data-id="profile"]').innerHTML='<span>♙</span>'+t.profile;
-}
-if(profile.name)$('userName').value=profile.name;
-if(profile.mobile)$('mobileNumber').value=profile.mobile;
-if(profile.lang)$('language').value=profile.lang;
-updatePhoto();
-$('hello').textContent='Namaste 👋 '+(profile.name||'');
-changeLanguage();
-renderHistory();
-let qrStream = null;
-let qrActive = false;
-
-async function startQR() {
-  const video = document.getElementById('qrVideo');
-  const result = document.getElementById('qrResult');
-
-  if (!('BarcodeDetector' in window)) {
-    result.textContent = 'Your browser does not support QR scanning.';
-    return;
-  }
-
-  try {
-    const detector = new BarcodeDetector({formats:['qr_code']});
-
-    qrStream = await navigator.mediaDevices.getUserMedia({
-      video: {facingMode:'environment'}
-    });
-
-    video.srcObject = qrStream;
-    await video.play();
-    qrActive = true;
-    result.textContent = 'QR scan ho raha hai...';
-
-    async function scan() {
-      if (!qrActive) return;
-
-      try {
-        const codes = await detector.detect(video);
-        if (codes.length) {
-  const raw = codes[0].rawValue;
-
-  if (raw.startsWith('upi://pay')) {
-    const params = new URLSearchParams(raw.split('?')[1]);
-    const name = params.get('pn') || 'Unknown';
-    const upi = params.get('pa') || 'Unknown';
-    const amount = params.get('am') || 'Not specified';
-
-    result.textContent =
-      'Receiver: ' + name +
-      ' | UPI: ' + upi +
-      ' | Amount: ₹' + amount;
-
-    alert(
-      'ApnaPay Payment Details\n\n' +
-      'Name: ' + name + '\n' +
-      'UPI ID: ' + upi + '\n' +
-      'Amount: ₹' + amount +
-      '\n\nDemo only. No real payment.'
-    );
-  } else {
-    result.textContent = 'Invalid UPI QR Code';
-  }
-
-  stopQR();
-  return;
-        }
-      } catch(e) {}
-
-      if (qrActive) setTimeout(scan, 300);
-    }
-
-    scan();
-
-  } catch(error) {
-    result.textContent = 'Camera permission dein.';
-  }
-}
-
-function stopQR() {
-  qrActive = false;
-  if (qrStream) {
-    qrStream.getTracks().forEach(track => track.stop());
-    qrStream = null;
-  }
-  const video = document.getElementById('qrVideo');
-  if (video) video.srcObject = null;
-}
-</script>
-</body>
-</html>
+function setLang(v){$('lang').value=v;$('lang2').value=v;document.documentElement.lang=v;document.querySelectorAll('[data-hi]').forEach(el=>el.textContent=el.dataset[v]);let n=$('name').value||'Aman';$('greet').textContent=v==='hi'?'नमस्ते, '+n+' 👋':'Hello, '+n+' 👋';$('balanceNote').textContent=v==='hi'?'डेमो बैलेंस · असली बैंक बैलेंस नहीं':'Demo balance · not a real bank balance'}
+$('lang').addEventListener('change',e=>setLang(e.target.value));$('name').value=localStorage.getItem('apnapay_v20_name')||'Aman';renderRecent();
+</script></body></html>
