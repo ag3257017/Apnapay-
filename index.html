@@ -1,41 +1,272 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head><link rel="manifest" href="./manifest.json">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10152f">
-<title>ApnaPay V29</title>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081024">
+<meta name="description" content="ApnaPay V30 Premium">
+<link rel="manifest" href="./manifest.json">
+<title>ApnaPay V30</title>
 <style>
-:root{--bg:#0b1024;--panel:#151d3b;--panel2:#1b2548;--text:#f7f8ff;--muted:#aab3d2;--a:#7c5cff;--b:#22d3c5;--line:#2b365f;--good:#43d7a3}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#29306a 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}.app{max-width:520px;margin:auto;padding:16px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;margin:7px 0 22px}.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:850}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,var(--a),var(--b));display:grid;place-items:center;font-weight:900}.avatar{border:1px solid var(--line);background:var(--panel);border-radius:50%;width:42px;height:42px;color:white;font-weight:700}.hello{color:var(--muted);margin:0 0 4px}.name{font-size:25px;margin:0 0 18px}.balance{background:linear-gradient(135deg,#6b4df5,#287fc5 65%,#16b7ad);padding:22px;border-radius:24px;box-shadow:0 18px 45px #05091d88}.bal-label{opacity:.85;font-size:13px}.amount{font-size:34px;font-weight:850;margin:7px 0 14px}.balance-foot{display:flex;justify-content:space-between;font-size:12px;opacity:.9}.section{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 13px}.section h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.action{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel2),var(--panel));border-radius:18px;padding:13px 4px;text-align:center;color:var(--text);cursor:pointer}.ico{width:42px;height:42px;border-radius:15px;background:#ffffff12;display:grid;place-items:center;margin:0 auto 8px;font-size:21px}.action span:last-child{font-size:11px;font-weight:650}.promo,.card{margin-top:16px;padding:16px;border-radius:18px;background:var(--panel);border:1px solid var(--line)}.promo{display:flex;gap:12px;align-items:center;background:#142d3d;border-color:#22556a}.promo .ico{margin:0}.promo b{display:block;font-size:14px}.promo small{color:#b6d9dd}.list{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}.tx{display:flex;align-items:center;gap:12px;padding:13px;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.txicon{width:40px;height:40px;border-radius:14px;background:#ffffff12;display:grid;place-items:center}.txinfo{flex:1;min-width:0}.txinfo b{display:block;font-size:13px}.txinfo small{color:var(--muted);font-size:11px}.credit{color:var(--good);font-weight:750}.debit{font-weight:750}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:#0c1227ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:5}.nav button{background:none;border:0;color:var(--muted);font-size:11px;padding:6px}.nav button.active{color:#b7aaff}.nav .ni{display:block;font-size:20px;margin-bottom:3px}.page{display:none}.page.active{display:block}.back{border:0;background:none;color:#bcb2ff;padding:8px 0;cursor:pointer}.field{width:100%;background:#0d1430;border:1px solid var(--line);border-radius:13px;padding:13px;color:white;font:inherit;margin:7px 0 13px}label{font-size:12px;color:var(--muted)}.primary,.secondary{width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(100deg,var(--a),#347dd8);color:white;font-weight:750;font-size:14px;cursor:pointer}.secondary{background:var(--panel2);border:1px solid var(--line);margin-top:9px}.notice{background:#352d19;border:1px solid #76602a;color:#f5dda0;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin:12px 0}.qr{width:180px;height:180px;background:white;border-radius:15px;margin:16px auto;display:grid;place-items:center;color:#111;font-size:58px}.rowitem{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px}.rowitem:last-child{border:0}.pill{font-size:10px;padding:4px 8px;border-radius:20px;background:#173e37;color:#7de7c2}.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%);background:#f4f6ff;color:#10152f;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:700;display:none;z-index:10;max-width:90%;text-align:center}.camera-box{height:190px;background:#070b19;border:1px dashed #7869d9;border-radius:17px;display:grid;place-items:center;text-align:center;color:#bcb2ff;margin:12px 0}.contact{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.contact:last-child{border:0}.contact .bubble{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#ffffff15;font-weight:800}.contact div:nth-child(2){flex:1}.contact small{display:block;color:var(--muted);font-size:11px}.contact button{border:1px solid var(--line);background:#202b50;color:#fff;border-radius:10px;padding:8px 10px}.faq{padding:13px 0;border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;font-weight:650;font-size:13px}.faq p{color:var(--muted);font-size:12px;line-height:1.5}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffca67;margin-left:5px}
-</style></head>
-<body><main class="app">
-<header class="top"><div class="brand"><div class="logo">A</div>ApnaPay <span style="font-size:10px;color:#b7aaff;background:#ffffff12;padding:4px 7px;border-radius:7px">V29</span></div><button class="avatar" onclick="showPage('profile')">AR</button></header>
-<section id="home" class="page active"><p class="hello">Namaste, welcome back</p><h1 class="name">Aman Raj 👋</h1>
-<div class="balance"><div class="bal-label">Demo wallet balance</div><div class="amount">₹ 12,450.00</div><div class="balance-foot"><span>ApnaPay Demo Wallet</span><span>•••• 2901</span></div></div>
-<div class="section"><h2>Quick actions</h2><span class="muted">V29 experience</span></div>
-<div class="actions">
-<button class="action" onclick="showPage('send')"><span class="ico">↗️</span><span>Send</span></button><button class="action" onclick="showPage('request')"><span class="ico">↙️</span><span>Request</span></button><button class="action" onclick="showPage('scan')"><span class="ico">▦</span><span>Scan QR</span></button><button class="action" onclick="showPage('history')"><span class="ico">↻</span><span>History</span></button>
-</div><div class="promo"><div class="ico">✦</div><div><b>ApnaPay V29 Premium</b><small>Contacts, payment requests and notification center.</small></div></div>
-<div class="section"><h2>Smart services</h2></div><div class="actions">
-<button class="action" onclick="showPage('contacts')"><span class="ico">👥</span><span>Contacts</span></button><button class="action" onclick="showPage('notifications')"><span class="ico">🔔</span><span>Alerts</span></button><button class="action" onclick="showPage('security')"><span class="ico">🛡️</span><span>Security</span></button><button class="action" onclick="showPage('help')"><span class="ico">🛟</span><span>Help</span></button></div>
-<div class="section"><h2>Recent activity</h2><button class="back" onclick="showPage('history')">See all</button></div><div class="list"><div class="tx"><div class="txicon">☕</div><div class="txinfo"><b>Cafe Coffee</b><small>Today · 10:42 AM · Demo</small></div><span class="debit">−₹180</span></div><div class="tx"><div class="txicon">💸</div><div class="txinfo"><b>Received from Rahul</b><small>Yesterday · 6:15 PM · Demo</small></div><span class="credit">+₹500</span></div></div></section>
-<section id="send" class="page"><button class="back" onclick="showPage('home')">← Back</button><h1>Send money</h1><div class="card"><label>Recipient UPI ID / mobile</label><input class="field" id="recipient" placeholder="name@bank or mobile"><label>Amount (₹)</label><input class="field" id="sendAmount" type="number" min="1" placeholder="Enter amount"><label>Note</label><input class="field" placeholder="Optional note"><div class="notice">Demo only. No bank or UPI transfer is performed.</div><button class="primary" onclick="demoAction('Demo preview only. No money was sent.')">Continue (Demo)</button></div></section>
-<section id="request" class="page"><button class="back" onclick="showPage('home')">← Back</button><h1>Request money</h1><div class="card"><label>Request from (UPI ID / mobile)</label><input class="field" id="requestTo" placeholder="Enter UPI ID or mobile"><label>Amount (₹)</label><input class="field" id="requestAmount" type="number" min="1" placeholder="Enter amount"><label>Message</label><input class="field" placeholder="Optional message"><button class="primary" onclick="requestDemo()">Create demo request</button><div class="notice">Demo only. This does not send a real collect request or notify a bank account.</div></div></section>
-<section id="contacts" class="page"><button class="back" onclick="showPage('home')">← Back</button><h1>Smart contacts</h1><input class="field" id="contactSearch" placeholder="Search demo contacts..." oninput="filterContacts()"><div class="card" id="contactList"></div><div class="notice">These are sample contacts only. No phone contacts are accessed or uploaded.</div></section>
-<section id="notifications" class="page"><button class="back" onclick="showPage('home')">← Back</button><h1>Notification center <span class="dot"></span></h1><div class="list"><div class="tx"><div class="txicon">🛡️</div><div class="txinfo"><b>Security reminder</b><small>Never share your OTP or UPI PIN. · Demo</small></div></div><div class="tx"><div class="txicon">✨</div><div class="txinfo"><b>Welcome to V29</b><small>Your demo interface has been updated. · Demo</small></div></div><div class="tx"><div class="txicon">💡</div><div class="txinfo"><b>Payment safety tip</b><small>You do not need a PIN to receive money. · Demo</small></div></div></div><button class="secondary" onclick="toast('Demo notifications marked as read')">Mark all as read</button></section>
-<section id="scan" class="page"><button class="back" onclick="showPage('home')">← Back</button><h1>QR scanner preview</h1><div class="card"><div class="camera-box" id="cameraBox"><div><div style="font-size:42px">▦</div><b>Camera preview</b><p class="muted">Camera access is not connected in this demo</p></div></div><button class="primary" onclick="toast('QR scanner preview only. No payment initiated.')">Open scanner preview</button><div class="notice">No QR decoding or payment is performed. Verify payment details in a regulated app before paying.</div></div></section>
-<section id="history" class="page"><button class="back" onclick="showPage('home')">← Back</button><h1>Transaction history</h1><p class="muted">Sample activity · Not real bank transactions</p><div class="list"><div class="tx"><div class="txicon">☕</div><div class="txinfo"><b>Cafe Coffee</b><small>Today · 10:42 AM · Demo</small></div><span class="debit">−₹180</span></div><div class="tx"><div class="txicon">💸</div><div class="txinfo"><b>Received from Rahul</b><small>Yesterday · 6:15 PM · Demo</small></div><span class="credit">+₹500</span></div><div class="tx"><div class="txicon">🛍️</div><div class="txinfo"><b>Online Shopping</b><small>Yesterday · 1:20 PM · Demo</small></div><span class="debit">−₹1,250</span></div></div></section>
-<section id="security" class="page"><button class="back" onclick="showPage('home')">← Back</button><h1>Security center</h1><div class="card"><div class="rowitem"><span>Account mode</span><span class="pill">Demo</span></div><div class="rowitem"><span>App lock</span><b>Not configured</b></div><div class="rowitem"><span>UPI PIN</span><b>Never share</b></div><p style="font-size:13px;line-height:1.7">• Never share OTP, PIN or password.<br>• Verify the recipient before paying.<br>• Receiving money never requires entering your UPI PIN.<br>• Contact your bank if you notice suspicious activity.</p></div></section>
-<section id="help" class="page"><button class="back" onclick="showPage('home')">← Back</button><h1>Help Center</h1><div class="card"><details class="faq"><summary>Does this app send real money?</summary><p>No. This is a front-end demo and is not connected to banks or UPI.</p></details><details class="faq"><summary>Are contacts real?</summary><p>No. The contacts shown are sample entries only.</p></details><details class="faq"><summary>Can I receive money with this QR?</summary><p>No. The QR screen is a visual placeholder only.</p></details><details class="faq"><summary>How do I stay safe?</summary><p>Never share your OTP or UPI PIN. Verify all payment details.</p></details></div></section>
-<section id="profile" class="page"><button class="back" onclick="showPage('home')">← Back</button><h1>My profile</h1><div class="card"><div style="display:flex;align-items:center;gap:13px"><div class="logo">AR</div><div><b>Aman Raj</b><div class="muted">ApnaPay demo account</div></div></div><div class="rowitem"><span>Mobile</span><b>Not connected</b></div><div class="rowitem"><span>UPI ID</span><b>aman@apnapay.demo</b></div><div class="rowitem"><span>Status</span><b style="color:#f5cf74">Demo mode</b></div><div class="rowitem"><span>Version</span><b>V29</b></div></div><button class="secondary" onclick="showPage('security')">Security settings</button><button class="secondary" onclick="showPage('help')">Help Center</button></section>
-</main><nav class="nav"><button class="active" data-page="home" onclick="showPage('home')"><span class="ni">⌂</span>Home</button><button data-page="send" onclick="showPage('send')"><span class="ni">↗</span>Pay</button><button data-page="history" onclick="showPage('history')"><span class="ni">◷</span>Activity</button><button data-page="profile" onclick="showPage('profile')"><span class="ni">◎</span>Profile</button></nav><div class="toast" id="toast"></div>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#081024;color:white;padding-bottom:85px}
+header{padding:18px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:bold}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#6555ff,#00c6d7);display:grid;place-items:center}
+.version{font-size:11px;background:#29345d;padding:5px 8px;border-radius:9px}
+.avatar{background:#19264a;border-radius:50%;padding:14px}
+main{padding:0 18px}
+.welcome{margin:20px 0 25px;color:#aab8d4}
+.welcome h1{color:white;margin-top:8px;font-size:28px}
+.wallet{padding:25px;border-radius:28px;background:linear-gradient(120deg,#6551ff,#008edb,#00b9a9);margin-bottom:28px}
+.balance{font-size:37px;font-weight:bold;margin:17px 0}
+.wallet-footer{display:flex;justify-content:space-between;font-size:13px}
+.section{margin:27px 0}
+.heading{display:flex;justify-content:space-between;margin-bottom:15px}
+.muted{color:#aab8d4;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.tile{background:#172448;border:1px solid #30416b;border-radius:19px;padding:17px 4px;text-align:center;min-height:110px;cursor:pointer}
+.emoji{font-size:26px;margin-bottom:12px}
+.tile b{font-size:11px}
+.premium{padding:20px;border-radius:22px;background:#07313e;border:1px solid #087c8b;display:flex;gap:14px;align-items:center;margin:25px 0}
+.card{background:#142143;border:1px solid #30416b;border-radius:18px;padding:17px;margin:15px 0}
+.page{display:none}
+.page.active{display:block}
+.back{background:#263557;color:white;border:0;padding:11px 15px;border-radius:10px;margin:15px 0}
+input,textarea{width:100%;padding:14px;margin:9px 0;background:#0b1731;color:white;border:1px solid #40517a;border-radius:11px;font-size:15px}
+.action-btn{width:100%;padding:15px;background:linear-gradient(100deg,#6555ff,#009dd5);color:white;border:0;border-radius:12px;font-weight:bold;margin-top:10px}
+.notice{font-size:12px;color:#aab8d4;line-height:1.6;margin-top:12px}
+.activity-row{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #30416b;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;height:75px;background:#101b39;border-top:1px solid #34446d;display:flex;justify-content:space-around;align-items:center}
+nav button{background:none;border:0;color:#aab8d4;font-size:12px}
+nav span{display:block;font-size:22px;margin-bottom:5px}
+nav button.active{color:#a99aff}
+video{width:100%;margin-top:15px;border-radius:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><div class="logo">A</div>ApnaPay <span class="version">V30</span></div>
+<div class="avatar" onclick="openPage('profile')">AR</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+<div class="welcome">Namaste, welcome back<h1>Aman Raj 👋</h1></div>
+<div class="wallet">
+<div>Demo wallet balance</div>
+<div class="balance">₹ 12,450.00</div>
+<div class="wallet-footer"><span>ApnaPay Demo Wallet</span><span>•••• 2901</span></div>
+</div>
+<div class="section">
+<div class="heading"><h3>Quick actions</h3><span class="muted">V30 experience</span></div>
+<div class="grid">
+<div class="tile" onclick="openPage('send')"><div class="emoji">↗️</div><b>Send</b></div>
+<div class="tile" onclick="openPage('request')"><div class="emoji">↙️</div><b>Request</b></div>
+<div class="tile" onclick="openPage('scanner')"><div class="emoji">▦</div><b>Scan QR</b></div>
+<div class="tile" onclick="openPage('history')"><div class="emoji">◴</div><b>History</b></div>
+</div>
+</div>
+<div class="premium">✦ &nbsp; <div><b>ApnaPay V30 Premium</b><p class="muted">Smart digital payment demo</p></div></div>
+<div class="section">
+<div class="heading"><h3>Smart services</h3></div>
+<div class="grid">
+<div class="tile" onclick="openPage('contacts')"><div class="emoji">👥</div><b>Contacts</b></div>
+<div class="tile" onclick="openPage('alerts')"><div class="emoji">🔔</div><b>Alerts</b></div>
+<div class="tile" onclick="openPage('security')"><div class="emoji">🛡️</div><b>Security</b></div>
+<div class="tile" onclick="openPage('help')"><div class="emoji">🛟</div><b>Help</b></div>
+</div>
+</div>
+<div class="section"><h3>Recent activity</h3><div class="card" id="recent">No demo transactions yet.</div></div>
+</section>
+
+<section id="send" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Send Money</h2>
+<div class="card">
+<input id="recipient" placeholder="Recipient mobile / UPI ID">
+<input id="sendAmount" type="number" min="1" placeholder="Amount ₹">
+<button class="action-btn" onclick="demoPayment()">Continue</button>
+<p class="notice">Demo only. No real money transferred.</p>
+</div>
+</section>
+
+<section id="request" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Request Money</h2>
+<div class="card">
+<input id="requestName" placeholder="Request from">
+<input id="requestAmount" type="number" min="1" placeholder="Amount ₹">
+<button class="action-btn" onclick="demoRequest()">Create Request</button>
+<p class="notice">Demo only. No actual payment request sent.</p>
+</div>
+</section>
+
+<section id="scanner" class="page">
+<button class="back" onclick="stopCamera();openPage('home')">← Back</button>
+<h2>QR Scanner</h2>
+<div class="card">
+<button class="action-btn" onclick="startCamera()">Start Camera</button>
+<video id="camera" autoplay playsinline></video>
+<p id="scanResult" class="notice">Camera permission required.</p>
+<button class="action-btn" onclick="stopCamera()">Stop Camera</button>
+</div>
+</section>
+
+<section id="history" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Transaction History</h2>
+<div class="card" id="historyList">No transactions yet.</div>
+</section>
+
+<section id="contacts" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Contacts</h2>
+<div class="card">
+<input id="contactName" placeholder="Contact name">
+<input id="contactNumber" placeholder="Mobile number">
+<button class="action-btn" onclick="addContact()">Add Contact</button>
+<div id="contactList"></div>
+</div>
+</section>
+
+<section id="alerts" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Notifications</h2>
+<div class="card">🔔 Welcome to ApnaPay V30.</div>
+</section>
+
+<section id="security" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Security Center</h2>
+<div class="card">🛡️ Never share your OTP, PIN or password.<p class="notice">Demo application. No banking connection.</p></div>
+</section>
+
+<section id="help" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Help Center</h2>
+<div class="card">
+<input id="helpSearch" placeholder="Search help topics">
+<textarea id="helpMessage" placeholder="Write your question"></textarea>
+<button class="action-btn" onclick="submitHelp()">Submit</button>
+<p id="helpResult" class="notice"></p>
+</div>
+</section>
+
+<section id="profile" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>My Profile</h2>
+<div class="card"><h3>Aman Raj</h3><p class="notice">ApnaPay Demo User •••• 2901</p><button class="action-btn" onclick="openPage('security')">Security Settings</button></div>
+</section>
+
+<section id="activity" class="page">
+<button class="back" onclick="openPage('home')">← Back</button>
+<h2>Activity</h2>
+<div class="card" id="activityList">No activity available.</div>
+</section>
+</main>
+
+<nav>
+<button class="active" data-page="home" onclick="openPage('home')"><span>⌂</span>Home</button>
+<button data-page="send" onclick="openPage('send')"><span>↗</span>Pay</button>
+<button data-page="activity" onclick="openPage('activity')"><span>◷</span>Activity</button>
+<button data-page="profile" onclick="openPage('profile')"><span>◎</span>Profile</button>
+</nav>
+
 <script>
-const contacts=[{name:"Rahul Kumar",id:"rahul.demo@apnapay",initial:"RK"},{name:"Priya Singh",id:"priya.demo@apnapay",initial:"PS"},{name:"Neha Sharma",id:"neha.demo@apnapay",initial:"NS"},{name:"Amit Verma",id:"amit.demo@apnapay",initial:"AV"}];
-function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='contacts')renderContacts();window.scrollTo({top:0,behavior:'smooth'})}
-function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
-function demoAction(m){let a=Number(document.getElementById('sendAmount')?.value||0),r=document.getElementById('recipient')?.value.trim();if(!r||a<=0){toast('Enter a recipient and valid amount.');return}toast(m)}
-function requestDemo(){let r=document.getElementById('requestTo').value.trim(),a=Number(document.getElementById('requestAmount').value);if(!r||a<=0){toast('Enter recipient and valid amount.');return}toast('Demo request created locally only. No request was sent.')}
-function renderContacts(q=''){let list=contacts.filter(c=>(c.name+' '+c.id).toLowerCase().includes(q.toLowerCase()));document.getElementById('contactList').innerHTML=list.length?list.map(c=>`<div class="contact"><div class="bubble">${c.initial}</div><div><b>${c.name}</b><small>${c.id}</small></div><button onclick="chooseContact('${c.id}')">Select</button></div>`).join(''):'<p class="muted">No demo contacts found.</p>'}
-function filterContacts(){renderContacts(document.getElementById('contactSearch').value)}
-function chooseContact(id){document.getElementById('recipient').value=id;showPage('send');toast('Demo contact selected')}
-</script></body></html>
+let transactions=[],contacts=[],cameraStream=null;
+
+function openPage(id){
+stopCamera();
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+window.scrollTo(0,0);
+}
+
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function addTransaction(type,name,amount){
+transactions.unshift({type,name,amount,date:new Date().toLocaleString()});
+renderTransactions();
+}
+
+function renderTransactions(){
+let html=transactions.map(t=>`<div class="activity-row"><div><b>${t.type}</b><br><span class="muted">${safe(t.name)} · ${t.date}</span></div><b>₹${t.amount}</b></div>`).join('');
+document.getElementById('historyList').innerHTML=html||'No transactions yet.';
+document.getElementById('activityList').innerHTML=html||'No activity available.';
+document.getElementById('recent').innerHTML=html||'No demo transactions yet.';
+}
+
+function demoPayment(){
+let name=document.getElementById('recipient').value.trim();
+let amount=Number(document.getElementById('sendAmount').value);
+if(!name||!Number.isFinite(amount)||amount<=0){alert('Enter recipient and valid amount');return;}
+addTransaction('Demo payment',name,amount.toFixed(2));
+alert('Demo payment recorded. No real money transferred.');
+openPage('history');
+}
+
+function demoRequest(){
+let name=document.getElementById('requestName').value.trim();
+let amount=Number(document.getElementById('requestAmount').value);
+if(!name||!Number.isFinite(amount)||amount<=0){alert('Enter name and valid amount');return;}
+addTransaction('Demo request',name,amount.toFixed(2));
+alert('Demo request recorded. No real payment request sent.');
+openPage('history');
+}
+
+function addContact(){
+let name=document.getElementById('contactName').value.trim();
+let number=document.getElementById('contactNumber').value.trim();
+if(!name||!number){alert('Enter contact details');return;}
+contacts.push({name,number});
+document.getElementById('contactList').innerHTML=contacts.map(c=>`<div class="activity-row">${safe(c.name)} <span>${safe(c.number)}</span></div>`).join('');
+document.getElementById('contactName').value='';
+document.getElementById('contactNumber').value='';
+}
+
+function submitHelp(){
+let msg=document.getElementById('helpMessage').value.trim();
+if(!msg){alert('Write your question');return;}
+document.getElementById('helpResult').textContent='Demo message recorded on this page.';
+document.getElementById('helpMessage').value='';
+}
+
+async function startCamera(){
+let video=document.getElementById('camera');
+let result=document.getElementById('scanResult');
+if(!navigator.mediaDevices?.getUserMedia){result.textContent='Camera unavailable';return;}
+try{
+cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+video.srcObject=cameraStream;
+if('BarcodeDetector' in window){
+let detector=new BarcodeDetector({formats:['qr_code']});
+let scan=async()=>{
+if(!cameraStream)return;
+try{
+let codes=await detector.detect(video);
+if(codes.length){result.textContent='QR detected: '+codes[0].rawValue;stopCamera();return;}
+}catch(e){}
+requestAnimationFrame(scan);
+};
+requestAnimationFrame(scan);
+}else result.textContent='Camera started; QR decoding unsupported in this browser.';
+}catch(e){result.textContent='Camera permission denied or unavailable.';}
+}
+
+function stopCamera(){
+if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null;}
+let video=document.getElementById('camera');
+if(video)video.srcObject=null;
+}
+
+if('serviceWorker' in navigator){
+window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
