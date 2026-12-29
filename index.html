@@ -40,6 +40,16 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid 
 nav button{border:0;background:none;color:#898395;min-width:62px;font-size:10px;font-weight:700}nav span{display:block;font-size:21px;margin-bottom:2px}nav button.active{color:var(--p)}
 </style></head>
 <body>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("ApnaPay Ready"))
+      .catch(error => console.log(error));
+  });
+}
+</script>
+
 <header><div class="brand"><div class="logo">A</div>ApnaPay</div><button class="avatar" data-page="profile">A</button></header>
 <main>
 <section class="page active" id="home">
