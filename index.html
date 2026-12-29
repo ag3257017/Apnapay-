@@ -283,9 +283,32 @@ async function startQR() {
       try {
         const codes = await detector.detect(video);
         if (codes.length) {
-          result.textContent = 'QR Data: ' + codes[0].rawValue;
-          stopQR();
-          return;
+  const raw = codes[0].rawValue;
+
+  if (raw.startsWith('upi://pay')) {
+    const params = new URLSearchParams(raw.split('?')[1]);
+    const name = params.get('pn') || 'Unknown';
+    const upi = params.get('pa') || 'Unknown';
+    const amount = params.get('am') || 'Not specified';
+
+    result.textContent =
+      'Receiver: ' + name +
+      ' | UPI: ' + upi +
+      ' | Amount: ₹' + amount;
+
+    alert(
+      'ApnaPay Payment Details\n\n' +
+      'Name: ' + name + '\n' +
+      'UPI ID: ' + upi + '\n' +
+      'Amount: ₹' + amount +
+      '\n\nDemo only. No real payment.'
+    );
+  } else {
+    result.textContent = 'Invalid UPI QR Code';
+  }
+
+  stopQR();
+  return;
         }
       } catch(e) {}
 
