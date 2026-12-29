@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f25">
-<title>ApnaPay V21 — Premium Demo</title>
+<title>ApnaPay V22 — Smart QR Premium Demo</title>
 <style>
 :root{--bg:#080f25;--panel:#111c38;--panel2:#162344;--text:#f4f7ff;--muted:#9eaccb;--blue:#4d8dff;--cyan:#42d9ef;--line:rgba(255,255,255,.09);--green:#43d6a0;--shadow:0 18px 55px rgba(0,0,0,.25)}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#1b3971 0,transparent 32%),radial-gradient(circle at -10% 35%,#152657 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
@@ -11,6 +11,9 @@ button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-
 .welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.welcome h1{font-size:23px;line-height:1.2;margin:0 0 5px;letter-spacing:-.6px}.welcome p{margin:0;color:var(--muted);font-size:13px}.avatar{width:44px;height:44px;border-radius:16px;background:linear-gradient(135deg,#6b7cff,#43d9e7);display:grid;place-items:center;font-weight:800;color:#07152e}
 .balance{position:relative;overflow:hidden;border:1px solid #ffffff20;border-radius:25px;padding:21px;background:linear-gradient(120deg,#1d4d9b,#245fbd 48%,#393d9d);box-shadow:var(--shadow);margin-bottom:20px}.balance:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff22;border-radius:50%;right:-70px;top:-105px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}.balance-top{display:flex;justify-content:space-between;color:#dce8ff;font-size:12px}.balance-amount{font-size:34px;font-weight:800;letter-spacing:-1px;margin:9px 0 15px}.balance-bottom{display:flex;gap:8px;flex-wrap:wrap}.pill{background:#ffffff19;border:1px solid #ffffff22;padding:7px 11px;border-radius:99px;font-size:11px;color:#eef5ff}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0 23px}.quick button{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px 4px 11px;display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}.quick .ico{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#244b8c,#1c2d59);display:grid;place-items:center;font-size:20px}.quick span:last-child{font-size:11px;color:#dbe5ff}.section-head{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 12px}.section-head h2{font-size:16px;margin:0}.link{color:#79aaff;background:none;font-size:12px}.people{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.person{text-align:center}.person .face{height:49px;width:49px;margin:auto auto 6px;border-radius:17px;background:linear-gradient(135deg,#263e73,#5169a8);display:grid;place-items:center;font-size:17px;font-weight:700}.person small{font-size:11px;color:#cbd6f0}.banner{border:1px solid #ffffff12;border-radius:19px;padding:15px;background:linear-gradient(110deg,#142c55,#172344);display:flex;justify-content:space-between;align-items:center;margin-top:19px}.banner b{display:block;font-size:14px}.banner small{color:var(--muted);font-size:11px}.banner .spark{font-size:27px}.transactions{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:4px 14px}.tx{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.txicon{height:40px;width:40px;border-radius:14px;background:#ffffff0c;display:grid;place-items:center}.txinfo{flex:1;min-width:0}.txinfo b{display:block;font-size:13px}.txinfo small{color:var(--muted);font-size:11px}.amount{font-weight:700;font-size:13px}.positive{color:var(--green)}.negative{color:#f1f4ff}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0a1329ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:5}.nav button{background:none;color:#8291b3;display:grid;justify-items:center;gap:4px;font-size:10px}.nav button strong{font-size:19px;font-weight:500}.nav button.active{color:#72a9ff}.page{display:none}.page.active{display:block}.subhead{display:flex;align-items:center;gap:10px;margin:5px 0 18px}.subhead button{background:#ffffff12;border-radius:12px;width:38px;height:38px}.subhead h1{font-size:21px;margin:0}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}.field{width:100%;padding:14px 13px;border-radius:13px;background:#0b1530;color:white;border:1px solid var(--line);outline:none;margin:7px 0 12px}.primary{width:100%;padding:14px;border-radius:14px;background:linear-gradient(100deg,#4388ff,#3cbbdf);font-weight:750;color:#06152f;margin-top:8px}.muted{color:var(--muted);font-size:12px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#ffffff08;border:1px solid var(--line);border-radius:15px;padding:14px}.tile b{display:block;font-size:13px;margin-top:6px}.tile small{color:var(--muted);font-size:11px}.profile-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.profile-row:last-child{border:0}.profile-row span:nth-child(2){flex:1}.profile-row small{display:block;color:var(--muted);font-size:11px}.notice{padding:12px;border-radius:13px;background:#e7a93c16;border:1px solid #e7a93c33;color:#f6d99c;font-size:11px;margin-top:14px}
 .modal-bg{position:fixed;inset:0;background:#020817bb;display:none;align-items:end;justify-content:center;z-index:10;padding:14px}.modal-bg.show{display:flex}.modal{width:min(450px,100%);background:#14213f;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)}.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:13px}.close{float:right;background:#ffffff12;border-radius:10px;padding:7px 10px}.toast{position:fixed;top:15px;left:50%;transform:translate(-50%,-120px);background:#17345b;border:1px solid #5a9dff66;padding:12px 17px;border-radius:14px;z-index:20;transition:.25s;box-shadow:var(--shadow);font-size:13px}.toast.show{transform:translate(-50%,0)}
+.qrbox{border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(145deg,#162b52,#101b36);padding:18px;text-align:center;margin:14px 0}
+.qrframe{width:210px;height:210px;margin:16px auto;border:2px dashed #6fa7ff;border-radius:20px;display:grid;place-items:center;background:repeating-linear-gradient(45deg,#ffffff06 0 8px,transparent 8px 16px)}
+.qrframe span{font-size:56px;color:#8bbaff}.scanview{width:100%;max-height:280px;border-radius:16px;background:#050b19;display:none;margin-top:12px}.scanstatus{font-size:12px;color:var(--muted);margin:10px 0}.secondary{width:100%;padding:13px;border-radius:14px;background:#ffffff12;border:1px solid var(--line);font-weight:650;margin-top:8px}
 @media(min-width:520px){body{padding:16px 0}.app{border:1px solid #ffffff10;border-radius:28px;min-height:calc(100vh - 32px);background:#0a1228}}
 </style>
 </head>
@@ -25,7 +28,7 @@ button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-
 <div class="quick">
 <button onclick="openModal('Send money','Enter a recipient name or UPI ID to preview a demo transfer.')"><span class="ico">↗</span><span>Send</span></button>
 <button onclick="openModal('Receive money','Your demo receive QR is not connected to a real payment network.')"><span class="ico">▦</span><span>Receive</span></button>
-<button onclick="openModal('Scan QR','Camera access and real UPI processing are not enabled in this demo.')"><span class="ico">⌗</span><span>Scan & Pay</span></button>
+<button onclick="showPage('qr')"><span class="ico">⌗</span><span>Scan & Pay</span></button>
 <button onclick="showPage('history')"><span class="ico">◷</span><span>History</span></button>
 </div>
 <div class="section-head"><h2>Frequent contacts</h2><button class="link" onclick="toast('Contacts are demo-only')">Manage</button></div>
@@ -52,6 +55,15 @@ button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-
 <div class="tile" onclick="showPage('help')">♡ <b>Help centre</b><small>Get assistance</small></div>
 </div></div>
 </section>
+<section id="qr" class="page">
+<div class="subhead"><button onclick="showPage('home')">←</button><h1>Smart QR</h1></div>
+<div class="qrbox"><div class="muted">APNAPAY SMART SCANNER</div><div class="qrframe"><span>▦</span></div><b>Scan any supported QR</b><p class="muted">Camera scanning works only on supported browsers and secure HTTPS pages.</p>
+<button class="primary" onclick="startScanner()">Open camera scanner</button><button class="secondary" onclick="stopScanner()">Stop camera</button>
+<video id="qrVideo" class="scanview" playsinline></video><div id="scanStatus" class="scanstatus">Scanner is currently off.</div></div>
+<div class="card"><b>Enter QR payment details</b><p class="muted">Demo preview only — never enter real bank or UPI credentials.</p>
+<input id="qrPayee" class="field" placeholder="Payee name or demo UPI ID"><input id="qrAmount" class="field" type="number" min="1" placeholder="Amount (₹)">
+<button class="primary" onclick="previewPayment()">Continue to preview</button></div>
+<div class="notice">QR detection is for demonstration only. This app does not verify UPI IDs or transfer money. Never enter your UPI PIN here.</div></section>
 <section id="history" class="page">
 <div class="subhead"><button onclick="showPage('home')">←</button><h1>Payment history</h1></div>
 <div class="card"><input class="field" placeholder="Search transactions" oninput="filterTx(this.value)"><div id="historyList" class="transactions">
@@ -70,7 +82,7 @@ button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-
 <div class="profile-row"><span>🌐</span><span>Language<small>English</small></span><span>›</span></div>
 <div class="profile-row" onclick="showPage('help')"><span>♡</span><span>Help & support<small>FAQs and contact support</small></span><span>›</span></div>
 </div>
-<div class="card"><b>App information</b><p class="muted">ApnaPay V21 · Premium interface demo</p><p class="muted">Build concept · 2026</p></div>
+<div class="card"><b>App information</b><p class="muted">ApnaPay V22 · Premium interface demo</p><p class="muted">Build concept · 2026</p></div>
 </section>
 <section id="help" class="page">
 <div class="subhead"><button onclick="showPage('services')">←</button><h1>Help centre</h1></div>
@@ -82,7 +94,7 @@ button,input{font:inherit}button{cursor:pointer;color:inherit;border:0}.app{max-
 </section>
 </main>
 </div>
-<nav class="nav"><button class="active" data-page="home" onclick="showPage('home')"><strong>⌂</strong>Home</button><button data-page="services" onclick="showPage('services')"><strong>▦</strong>Services</button><button data-page="history" onclick="showPage('history')"><strong>◷</strong>Activity</button><button data-page="help" onclick="showPage('help')"><strong>♡</strong>Help</button><button data-page="profile" onclick="showPage('profile')"><strong>☺</strong>Profile</button></nav>
+<nav class="nav"><button class="active" data-page="home" onclick="showPage('home')"><strong>⌂</strong>Home</button><button data-page="services" onclick="showPage('services')"><strong>▦</strong>Services</button><button data-page="qr" onclick="showPage('qr')"><strong>⌗</strong>Scan</button><button data-page="history" onclick="showPage('history')"><strong>◷</strong>Activity</button><button data-page="help" onclick="showPage('help')"><strong>♡</strong>Help</button><button data-page="profile" onclick="showPage('profile')"><strong>☺</strong>Profile</button></nav>
 <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">✕</button><h2 id="modalTitle">Title</h2><p id="modalText"></p><button class="primary" onclick="closeModal()">Got it</button></div></div><div id="toast" class="toast"></div>
 <script>
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
@@ -90,6 +102,22 @@ function openModal(title,txt){document.getElementById('modalTitle').textContent=
 function closeModal(){document.getElementById('modalBg').classList.remove('show')}
 let toastTimer;function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
 function filterTx(q){document.querySelectorAll('#historyList .tx').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(q.toLowerCase())?'flex':'none')}
+async function startScanner(){
+ const video=document.getElementById('qrVideo'), status=document.getElementById('scanStatus');
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status.textContent='Camera is not supported in this browser.';return}
+ if(!('BarcodeDetector' in window)){status.textContent='QR detection is not supported here. Use the manual demo fields below.';return}
+ try{
+  const supported=await BarcodeDetector.getSupportedFormats();
+  if(!supported.includes('qr_code')){status.textContent='QR detection is unavailable on this device.';return}
+  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  video.srcObject=stream;video.style.display='block';await video.play();status.textContent='Camera active — point it at a QR code.';
+  const detector=new BarcodeDetector({formats:['qr_code']});window.apnaPayScanLoop=true;
+  const scan=async()=>{if(!window.apnaPayScanLoop)return;try{const codes=await detector.detect(video);if(codes.length){status.textContent='QR detected: '+codes[0].rawValue.slice(0,100);stopScanner();openModal('QR detected','QR content detected for preview only. No payment was made.')}}catch(e){}if(window.apnaPayScanLoop)requestAnimationFrame(scan)};
+  requestAnimationFrame(scan);
+ }catch(e){status.textContent='Camera permission denied or camera unavailable. Allow camera access and try again.'}
+}
+function stopScanner(){window.apnaPayScanLoop=false;const v=document.getElementById('qrVideo');if(v&&v.srcObject){v.srcObject.getTracks().forEach(t=>t.stop());v.srcObject=null}if(v)v.style.display='none';const s=document.getElementById('scanStatus');if(s)s.textContent='Scanner is currently off.'}
+function previewPayment(){const payee=document.getElementById('qrPayee').value.trim(),amount=Number(document.getElementById('qrAmount').value);if(!payee||!Number.isFinite(amount)||amount<=0){toast('Enter a payee and a valid amount');return}openModal('Payment preview','Demo only: ₹'+amount.toFixed(2)+' to '+payee+'. No money will be transferred.')}
 let h=new Date().getHours();document.getElementById('greeting').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+' 👋';
 </script>
 </body></html>
