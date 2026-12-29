@@ -1,4 +1,4 @@
-const CACHE_NAME = "apnapay-v1";
+const CACHE_NAME = "apnapay-v20";
 
 self.addEventListener("install", event => {
   event.waitUntil(
